@@ -2619,3 +2619,10 @@ html.s24x-lock { overflow: hidden; }
 .s24-pay-sal { display: block; line-height: 0; }
 .s24-pay-sal img { display: block; height: 40px; width: auto; border-radius: 4px; }
 @media screen and (max-width: 767px) { .s24-foot-pay { justify-content: center; text-align: center; padding-bottom: 96px; } .s24-pay-t { width: 100%; } }
+
+/* bara de sus cu „Magazin”: pe ecrane de 992–1099 px linkurile se strâng, ca să încapă și butonul */
+@media screen and (min-width: 992px) and (max-width: 1099px) {
+  .s24-nav-in > .s24-links .s24-link { padding: 9px 7px !important; font-size: 13.5px; }
+  .s24-nav-in > .s24-links { gap: 6px 2px; }
+  .s24-nav-in > .s24-navtel { display: none !important; }
+}
