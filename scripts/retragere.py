@@ -78,11 +78,11 @@ page = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\1Retragere
 if '<meta name="robots"' not in page: page = page.replace('<head>', '<head>\n  <meta name="robots" content="noindex, follow">', 1)
 open('retragere.html', 'w', encoding='utf-8').write(page)
 
-LINK = '<a href="retragere.html" class="s24-flink">Retragere din contract</a><span class="s24-fsep">·</span>'
+LINK = '<a href="retragere.html" class="s24-flink">Anulare sau retur comandă</a><span class="s24-fsep">·</span>'
 n = 0
 for f in glob.glob('*.html'):
     s = open(f, encoding='utf-8').read()
-    if 'class="s24-flink">Retragere din contract</a>' in s: continue
+    if 'class="s24-flink">Anulare sau retur comandă</a>' in s: continue
     m = re.search(r'(<a href="livrare-si-retur\.html"[^>]*class="s24-flink[^"]*"[^>]*>Livrare și retur</a><span class="s24-fsep">·</span>)', s) or \
         re.search(r'(<a href="termeni-si-conditii\.html"[^>]*>Termeni și condiții</a><span class="s24-fsep">·</span>)', s)
     if not m: continue
@@ -102,7 +102,7 @@ if 's24-anul' not in t:
     i = t.index(a); i = t.rfind('<p class="s24-pol-t">', 0, i)
     add = ('<p class="s24-pol-t" id="s24-anul"><strong>Anularea comenzii.</strong> Poți anula gratuit o comandă care nu a fost încă expediată: online, din pagina <a href="retragere.html">Retragere din contract / anularea comenzii</a>, telefonic la 0763 354 355 sau pe e-mail la contact@supraveghere24h.ro. Dacă ai plătit deja, îți returnăm întreaga sumă în cel mult 14 zile, prin aceeași metodă de plată. '
            'După expediere, anularea se face prin exercitarea dreptului de retragere. Putem anula și noi comanda în situațiile de mai sus (produs indisponibil, date incomplete, preț evident greșit), cu informarea ta și returnarea integrală a sumelor plătite.</p>\n      '
-           '<p class="s24-pol-t"><strong>Retragerea online.</strong> Pe pagina <a href="retragere.html">Retragere din contract</a>, accesibilă din subsolul fiecărei pagini, îți poți exercita online dreptul de retragere (art. 11<sup>1</sup> din OUG nr. 34/2014); confirmarea primirii îți vine imediat pe e-mail, cu data și ora.</p>\n      ')
+           '<p class="s24-pol-t"><strong>Retragerea online.</strong> Pe pagina <a href="retragere.html">Anulare sau retur comandă</a>, accesibilă din subsolul fiecărei pagini, îți poți exercita online dreptul de retragere (art. 11<sup>1</sup> din OUG nr. 34/2014); confirmarea primirii îți vine imediat pe e-mail, cu data și ora.</p>\n      ')
     t = t[:i] + add + t[i:]
 open('termeni-si-conditii.html', 'w', encoding='utf-8').write(t)
 
