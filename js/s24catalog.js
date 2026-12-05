@@ -55,8 +55,8 @@
     var img = x.photo || FALLBACK[x.cat] || '/images/kit-hilook-8.svg', av = AV[x.avail];
     var specs = (x.specs || []).slice(0, 3);
     return '<article class="s24x-card" data-id="' + esc(x.id) + '">' +
-      '<button type="button" class="s24x-media" data-open aria-label="Detalii: ' + esc(x.name) + '"><img src="' + esc(img) + '" alt="' + esc(x.name) + '" loading="lazy" width="400" height="300">' +
-      (x.brand ? '<span class="s24x-brand">' + esc(x.brand) + '</span>' : '') + (hasDisc(x) ? '<span class="s24x-off">-' + x.disc + '%</span>' : '') + '</button>' +
+      (purl(x) ? '<a class="s24x-media" href="' + purl(x) + '" aria-label="Detalii: ' + esc(x.name) + '">' : '<button type="button" class="s24x-media" data-open aria-label="Detalii: ' + esc(x.name) + '">') + '<img src="' + esc(img) + '" alt="' + esc(x.name) + '" loading="lazy" width="400" height="300">' +
+      (x.brand ? '<span class="s24x-brand">' + esc(x.brand) + '</span>' : '') + (hasDisc(x) ? '<span class="s24x-off">-' + x.disc + '%</span>' : '') + (purl(x) ? '</a>' : '</button>') +
       '<div class="s24x-body"><div class="s24x-cat">' + esc(catName(x)) + '</div>' +
       '<h3 class="s24x-name">' + (purl(x) ? '<a href="' + purl(x) + '">' + esc(x.name) + '</a>' : '<button type="button" data-open>' + esc(x.name) + '</button>') + '</h3>' +
       (x.model ? '<div class="s24x-sku">Cod: ' + esc(x.model) + '</div>' : '') +
@@ -176,6 +176,7 @@
       var c = e.target.closest('.s24x-chip'); if (c) { state.g = c.getAttribute('data-g'); state.s = ''; state.p = ''; renderGrid(); return; }
       var sbt = e.target.closest('.s24x-sub'); if (sbt) { state.s = sbt.getAttribute('data-s'); state.p = ''; renderGrid(); return; }
       if (e.target.closest('[data-reset]')) { state = { g: '', s: '', p: '', q: '', sort: state.sort }; box.querySelector('.s24x-search input').value = ''; renderGrid(); return; }
+      var lk = e.target.closest('.s24x-card a[href^="/produs/"]'); if (lk) { try { sessionStorage.setItem('s24shop', JSON.stringify({ p: location.pathname, st: state, y: window.scrollY, t: Date.now() })); } catch (er) {} return; }
       var art = e.target.closest('.s24x-card'); if (!art) return; var x = BYID[art.getAttribute('data-id')];
       if (e.target.closest('[data-add]')) { cartAdd(x.id, 1); openCart(x); return; }
       if (e.target.closest('[data-open]')) openProduct(x);
@@ -186,7 +187,10 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') megaOpen(false); });
     box.querySelector('.s24x-sort').addEventListener('change', function (e) { state.sort = e.target.value; renderGrid(); });
     sideInit(present);
-    renderGrid();
+    var back = null; try { back = JSON.parse(sessionStorage.getItem('s24shop') || 'null'); sessionStorage.removeItem('s24shop'); } catch (er) {}
+    if (back && back.p === location.pathname && Date.now() - back.t < 3600e3 && back.st) { state = back.st; var si = box.querySelector('.s24x-search input'); if (si) si.value = state.q || ''; var so = box.querySelector('.s24x-sort'); if (so) so.value = state.sort || 'rec'; }
+    renderGrid(); if (typeof syncChips === 'function') syncChips();
+    if (back && back.p === location.pathname && back.y) setTimeout(function () { window.scrollTo(0, back.y); }, 60);
   }
 
   // ── fereastra cu detalii ──
