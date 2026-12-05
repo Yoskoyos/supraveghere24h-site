@@ -6,11 +6,12 @@
   var API = 'https://proxy.supraveghere24h.ro/public/catalog';
   var CAT = { exterior: 'Cameră exterior', interior: 'Cameră interior', lift: 'Cameră lift', nvr: 'Înregistrator (NVR)', hdd: 'Stocare', retea: 'Rețea', alimentare: 'Alimentare', rack: 'Montaj și accesorii', monitor: 'Monitor', altele: 'Accesorii' };
   // categoriile mari (filtre) și tipurile din fiecare (al doilea rând de filtre)
-  var GROUPS = [['cam', 'Camere', ['exterior', 'interior', 'lift']], ['nvr', 'NVR', ['nvr']], ['hdd', 'Stocare', ['hdd']], ['net', 'Rețea', ['retea']], ['pwr', 'Alimentare', ['alimentare']], ['acc', 'Montaj și accesorii', ['rack', 'altele']], ['mon', 'Monitoare', ['monitor']]];
+  var GROUPS = [['cam', 'Camere', ['exterior', 'interior', 'lift']], ['nvr', 'NVR', ['nvr']], ['hdd', 'Stocare', ['hdd']], ['net', 'Rețea', ['retea']], ['pwr', 'Alimentare', ['alimentare']], ['acc', 'Montaj și accesorii', ['rack', 'altele']], ['mon', 'Monitoare', ['monitor']], ['alm', 'Alarme', ['alarma']], ['vid', 'Videointerfoane', ['interfon']]];
   var SUBS = { cam: [['p:exterior', 'Exterior'], ['p:interior', 'Interior'], ['bullet', 'Bullet'], ['dome', 'Dome / turret'], ['ptz', 'Rotative'], ['wifi', 'Wi-Fi'], ['kit', 'Kituri']],
     hdd: [['hdd', 'Hard disk'], ['microsd', 'Card microSD']], net: [['switch', 'Switch PoE'], ['router', 'Router']], pwr: [['sursa', 'Surse'], ['alimentator', 'Alimentatoare'], ['ups', 'UPS']],
-    acc: [['doza', 'Doze'], ['rack', 'Rack'], ['cablu', 'Cablu'], ['accesorii', 'Accesorii de montaj']] };
-  var SUBN = { bullet: 'Cameră bullet', dome: 'Cameră dome / turret', ptz: 'Cameră rotativă', wifi: 'Cameră Wi-Fi', kit: 'Kit supraveghere', hdd: 'Hard disk', microsd: 'Card microSD', switch: 'Switch PoE', router: 'Router', sursa: 'Sursă de alimentare', alimentator: 'Alimentator', ups: 'UPS', doza: 'Doză de joncțiune', rack: 'Rack', cablu: 'Cablu', accesorii: 'Accesorii de montaj' };
+    acc: [['doza', 'Doze'], ['rack', 'Rack'], ['cablu', 'Cablu'], ['accesorii', 'Accesorii de montaj']],
+    alm: [['alarmkit', 'Kituri'], ['alarmacc', 'Accesorii']], vid: [['vikit', 'Kituri'], ['viacc', 'Accesorii']] };
+  var SUBN = { bullet: 'Cameră bullet', dome: 'Cameră dome / turret', ptz: 'Cameră rotativă', wifi: 'Cameră Wi-Fi', kit: 'Kit supraveghere', hdd: 'Hard disk', microsd: 'Card microSD', switch: 'Switch PoE', router: 'Router', sursa: 'Sursă de alimentare', alimentator: 'Alimentator', ups: 'UPS', doza: 'Doză de joncțiune', rack: 'Rack', cablu: 'Cablu', accesorii: 'Accesorii de montaj', alarmkit: 'Kit alarmă', alarmacc: 'Accesoriu alarmă', vikit: 'Kit videointerfon', viacc: 'Accesoriu videointerfon' };
   function catName(x) { var c = ['exterior', 'interior', 'lift'].indexOf(x.cat) >= 0; return SUBN[x.sub] ? SUBN[x.sub] + (c && x.sub !== 'kit' ? ' · ' + (x.cat === 'lift' ? 'lift' : x.cat) : '') : (CAT[x.cat] || ''); }
   var FALLBACK = { exterior: 'images/cam-hilook-bullet.svg', interior: 'images/cam-hilook-turret.svg', lift: 'images/cam-hilook-turret.svg' };
   var AV = { stoc: ['În stoc', 'ok'], furnizor: ['Livrare în 1–3 zile', 'soon'], comanda: ['La comandă', 'ord'] };
