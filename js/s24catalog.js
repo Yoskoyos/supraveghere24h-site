@@ -282,14 +282,43 @@
         '<button type="button" class="s24x-add s24x-add-l" data-padd="' + esc(x.id) + '">' + I.cart + '<span>Adaugă în coș</span></button></div></div>'
       : '<div class="s24x-pm-buy"><div><div class="s24x-ask">Preț la cerere</div></div><a href="#contact" class="s24x-add s24x-add-l" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a></div>';
   }
+  // ── galeria din pagina produsului: săgeți pe poza mare + poza pe tot ecranul la click (săgeți, tastatură, glisare) ──
+  function galleryInit(root) {
+    var main = root.querySelector('.s24x-pm-img'), mi = main && main.querySelector('img'); if (!mi) return;
+    var thumbs = [].slice.call(root.querySelectorAll('[data-ph]')), L = thumbs.length ? thumbs.map(function (b) { return b.getAttribute('data-ph'); }) : [mi.getAttribute('src')], cur = 0;
+    var ARL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    function go(i) { cur = (i + L.length) % L.length; mi.src = L[cur]; thumbs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); }); if (lb && !lb.hidden) lbShow(); }
+    main.classList.add('s24g-main'); mi.setAttribute('role', 'button'); mi.setAttribute('tabindex', '0'); mi.setAttribute('aria-label', 'Mărește poza');
+    if (L.length > 1) { main.insertAdjacentHTML('beforeend', '<button type="button" class="s24g-ar s24g-l" data-gp aria-label="Poza anterioară">' + ARL + '</button><button type="button" class="s24g-ar s24g-r" data-gn aria-label="Poza următoare">' + ARR + '</button>'); }
+    thumbs.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k); }); });
+    main.addEventListener('click', function (e) { if (e.target.closest('[data-gp]')) return go(cur - 1); if (e.target.closest('[data-gn]')) return go(cur + 1); if (e.target === mi) lbOpen(); });
+    mi.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(); } });
+    var lb = null, lbImg, lbN, last;
+    function lbShow() { lbImg.src = L[cur]; if (lbN) lbN.textContent = (cur + 1) + ' / ' + L.length; }
+    function lbOpen() {
+      if (!lb) {
+        lb = document.createElement('div'); lb.className = 's24g-lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Poze produs');
+        lb.innerHTML = '<button type="button" class="s24g-x" data-lx aria-label="Închide">' + I.x + '</button><img alt="">' + (L.length > 1 ? '<button type="button" class="s24g-ar s24g-l" data-gp aria-label="Poza anterioară">' + ARL + '</button><button type="button" class="s24g-ar s24g-r" data-gn aria-label="Poza următoare">' + ARR + '</button><div class="s24g-n"></div>' : '');
+        document.body.appendChild(lb); lbImg = lb.querySelector('img'); lbN = lb.querySelector('.s24g-n');
+        lb.addEventListener('click', function (e) { if (e.target.closest('[data-gp]')) return go(cur - 1); if (e.target.closest('[data-gn]')) return go(cur + 1); if (e.target.closest('[data-lx]') || e.target === lb) lbClose(); });
+        document.addEventListener('keydown', function (e) { if (!lb || lb.hidden) return; if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') go(cur - 1); else if (e.key === 'ArrowRight') go(cur + 1); });
+        var sx = null; lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40 && L.length > 1) go(cur + (dx < 0 ? 1 : -1)); });
+      }
+      last = document.activeElement; lbShow(); lb.hidden = false; document.documentElement.classList.add('s24x-lock'); var x = lb.querySelector('[data-lx]'); if (x) x.focus();
+    }
+    function lbClose() { lb.hidden = true; document.documentElement.classList.remove('s24x-lock'); if (last && last.focus) try { last.focus(); } catch (e) {} }
+    var tx = null; main.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    main.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40 && L.length > 1) go(cur + (dx < 0 ? 1 : -1)); });
+  }
   function productPage(root) {
     var id = root.getAttribute('data-s24p');
+    galleryInit(root);
     root.addEventListener('click', function (e) {
       var tb = e.target.closest('[data-tab]'); if (tb) { var k = tb.getAttribute('data-tab');
         [].forEach.call(root.querySelectorAll('[data-tab]'), function (b) { var on = b === tb; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
         [].forEach.call(root.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.getAttribute('data-pane') !== k; }); return; }
-      var th = e.target.closest('[data-ph]'); if (th) { var mi = root.querySelector('.s24x-pm-img img'); if (mi) mi.src = th.getAttribute('data-ph');
-        [].forEach.call(root.querySelectorAll('[data-ph]'), function (b) { b.setAttribute('aria-pressed', b === th ? 'true' : 'false'); }); return; }
+      if (e.target.closest('[data-ph]')) return;
       var o = e.target.closest('[data-ofr]'); if (o) { var m = document.querySelector('#contact textarea'); if (m && !m.value) m.value = 'Bună ziua, aș dori o ofertă pentru ' + o.getAttribute('data-ofr') + '.'; return; }
       var ra = e.target.closest('[data-radd]'); if (ra) { var rid = ra.getAttribute('data-radd'); if (BYID[rid] && priced(BYID[rid])) { e.preventDefault(); cartAdd(rid, 1); openCart(BYID[rid]); } return; }
       var q = root.querySelector('.s24x-qty input'); if (!q) return;

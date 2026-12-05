@@ -2673,3 +2673,21 @@ html.s24x-lock { overflow: hidden; }
 @media screen and (max-width: 991px) { .s24p-rel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen and (max-width: 767px) { .s24p-box .s24x-pm-img { min-height: 0; } .s24p-box .s24x-pm-img img { max-height: 280px; } .s24p-box .s24x-pm-txt { padding: 18px 16px 22px; } .s24p-h { font-size: 22px; } .s24p-rh { font-size: 19px; margin-top: 28px; } .s24p-rel { gap: 10px; } }
 a.s24x-media { cursor: pointer; }
+
+/* galeria din pagina produsului: săgeți și poza pe tot ecranul */
+.s24g-main { position: relative; }
+.s24g-main > img { cursor: zoom-in; }
+.s24g-main > img:focus-visible { outline: 3px solid #F5A100; outline-offset: 4px; border-radius: 8px; }
+.s24g-ar { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E1E6EC; background: rgba(255,255,255,.95); box-shadow: 0 6px 18px -8px rgba(13,31,51,.35); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; z-index: 2; transition: background .15s, transform .15s; }
+.s24g-ar svg { width: 22px; height: 22px; fill: none; stroke: #0D1F33; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.s24g-ar:hover { background: #FFF4DA; } .s24g-ar:focus-visible { outline: 3px solid #F5A100; outline-offset: 2px; }
+.s24g-main .s24g-l { left: 12px; } .s24g-main .s24g-r { right: 12px; }
+.s24g-lb { position: fixed; inset: 0; z-index: 3000; background: rgba(8,18,30,.94); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
+.s24g-lb[hidden] { display: none; }
+.s24g-lb > img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: 12px; user-select: none; }
+.s24g-lb .s24g-l { left: 18px; } .s24g-lb .s24g-r { right: 18px; }
+.s24g-x { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.s24g-x svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.s24g-x:hover { background: rgba(255,255,255,.26); } .s24g-x:focus-visible { outline: 3px solid #F5A100; outline-offset: 2px; }
+.s24g-n { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 700; background: rgba(255,255,255,.12); padding: 5px 12px; border-radius: 99px; }
+@media screen and (max-width: 767px) { .s24g-lb { padding: 64px 10px; } .s24g-lb .s24g-l { left: 6px; } .s24g-lb .s24g-r { right: 6px; } .s24g-ar { width: 38px; height: 38px; } .s24g-main .s24g-l { left: 6px; } .s24g-main .s24g-r { right: 6px; } }
