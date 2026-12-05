@@ -198,6 +198,8 @@
     [pm, cartEl].forEach(function (o) { o.addEventListener('click', function (e) { if (e.target === o || e.target.closest('[data-close]')) closeAll(); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
     pm.addEventListener('click', function (e) {
+      var th = e.target.closest('[data-ph]'); if (th) { var mi = pm.querySelector('.s24x-pm-img img'); if (mi) mi.src = th.getAttribute('data-ph');
+        [].forEach.call(pm.querySelectorAll('[data-ph]'), function (b) { b.setAttribute('aria-pressed', b === th ? 'true' : 'false'); }); return; }
       var q = pm.querySelector('.s24x-qty input'); if (!q) return;
       var d = e.target.closest('[data-q]'); if (d) { q.value = Math.max(1, Math.min(99, (+q.value || 1) + (+d.getAttribute('data-q')))); return; }
       var a = e.target.closest('[data-padd]'); if (a) { var x = BYID[a.getAttribute('data-padd')]; cartAdd(x.id, Math.max(1, Math.min(99, +q.value || 1))); closeAll(true); openCart(x); }
@@ -216,7 +218,10 @@
   }
   function openProduct(x) {
     ensureUi(); var img = x.photo || FALLBACK[x.cat] || 'images/kit-hilook-8.svg', av = AV[x.avail];
-    pm.querySelector('.s24x-pm-in').innerHTML = '<div class="s24x-pm-img"><img src="' + esc(img) + '" alt="' + esc(x.name) + '"></div><div class="s24x-pm-txt">' +
+    var phs = (x.photos && x.photos.length > 1) ? x.photos : null;
+    pm.querySelector('.s24x-pm-in').innerHTML = '<div class="s24x-pm-gal"><div class="s24x-pm-img"><img src="' + esc(img) + '" alt="' + esc(x.name) + '"></div>' +
+      (phs ? '<div class="s24x-pm-th" role="group" aria-label="Poze produs">' + phs.map(function (u, i) { return '<button type="button" data-ph="' + esc(u) + '" aria-pressed="' + (i === 0) + '" aria-label="Poza ' + (i + 1) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
+      '</div><div class="s24x-pm-txt">' +
       '<div class="s24x-cat">' + esc([x.brand, catName(x)].filter(Boolean).join(' · ')) + '</div><h2 id="s24x-pm-h">' + esc(x.name) + '</h2>' + (x.model ? '<div class="s24x-sku">Cod produs: ' + esc(x.model) + '</div>' : '') +
       (x.tagline ? '<p class="s24x-tag">' + esc(x.tagline) + '</p>' : '') +
       (priced(x) ? '<div class="s24x-pm-buy"><div>' + (hasDisc(x) ? '<div class="s24x-pmd"><s class="s24x-old">' + lei(x.oldPrice) + ' lei</s><span class="s24x-offi">-' + x.disc + '%</span>' + (x.discUntil ? '<span class="s24x-until">până la ' + dmy(x.discUntil) + '</span>' : '') + '</div>' : '') + '<div class="s24x-price s24x-price-l' + (hasDisc(x) ? ' s24x-red' : '') + '">' + lei(x.price) + '<small> lei</small></div>' + (av ? '<span class="s24x-av ' + av[1] + '">' + av[0] + '</span>' : '') + '</div>' +
