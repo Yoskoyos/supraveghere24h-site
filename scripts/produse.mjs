@@ -127,4 +127,36 @@ const today = new Date().toISOString().slice(0, 10);
 const block = '  <!-- produse -->\n' + items.map(x => `  <url><loc>${SITE}/produs/${SLUG[x.id]}</loc><lastmod>${today}</lastmod><priority>0.6</priority></url>`).join('\n') + '\n  <!-- /produse -->\n';
 sm = /<!-- produse -->[\s\S]*?<!-- \/produse -->\n?/.test(sm) ? sm.replace(/  <!-- produse -->[\s\S]*?<!-- \/produse -->\n?/, block) : sm.replace('</urlset>', block + '</urlset>');
 fs.writeFileSync(smf, sm);
-console.log(`${items.length} pagini de produs generate.`);
+// fișierul pentru Google Merchant Center (Google Shopping): doar produsele cu preț
+const GCAT = { exterior: '2228', interior: '2228', lift: '2228', nvr: '2228', hdd: '380', retea: '342', alimentare: '2145', rack: '2228', monitor: '397', alarma: '2226', interfon: '2228' };
+const xe = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+const abs = u => !u ? '' : u.startsWith('/') ? SITE + u : u;
+const fitems = items.filter(x => priced(x) && x.photo);
+const fx = fitems.map(x => {
+  const ph = (x.photos && x.photos.length ? x.photos : [x.photo]).map(abs);
+  const desc = [...(x.desc || []), ...(x.specs || [])].join(' ').replace(/\s+/g, ' ').trim().slice(0, 4900) || x.name;
+  const av = x.avail === 'comanda' ? 'backorder' : 'in_stock';
+  const pr = hasDisc(x) ? `<g:price>${x.oldPrice.toFixed(2)} RON</g:price>\n      <g:sale_price>${(+x.price).toFixed(2)} RON</g:sale_price>` : `<g:price>${(+x.price).toFixed(2)} RON</g:price>`;
+  return `    <item>
+      <g:id>${xe(x.sku || x.model || x.id)}</g:id>
+      <g:title>${xe(x.name)}</g:title>
+      <g:description>${xe(desc)}</g:description>
+      <g:link>${SITE}/produs/${SLUG[x.id]}</g:link>
+      <g:image_link>${xe(ph[0])}</g:image_link>
+${ph.slice(1, 10).map(u => `      <g:additional_image_link>${xe(u)}</g:additional_image_link>`).join('\n')}${ph.length > 1 ? '\n' : ''}      <g:availability>${av}</g:availability>
+      ${pr}
+      <g:condition>new</g:condition>
+${x.brand ? `      <g:brand>${xe(x.brand)}</g:brand>\n` : ''}${x.model ? `      <g:mpn>${xe(x.model)}</g:mpn>\n` : '      <g:identifier_exists>no</g:identifier_exists>\n'}      <g:google_product_category>${GCAT[x.cat] || '2228'}</g:google_product_category>
+      <g:product_type>${xe(['Supraveghere video', catName(x)].filter(Boolean).join(' > '))}</g:product_type>
+    </item>`; }).join('\n');
+fs.writeFileSync(path.join(ROOT, 'google-feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>SUPRAVEGHERE24h – magazin</title>
+    <link>${SITE}/echipamente</link>
+    <description>Echipamente de supraveghere video: camere IP, NVR-uri, hard diskuri, alarme și accesorii.</description>
+${fx}
+  </channel>
+</rss>
+`);
+console.log(`${items.length} pagini de produs generate, ${fitems.length} produse în fișierul Google Shopping.`);

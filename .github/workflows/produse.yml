@@ -20,7 +20,7 @@ jobs:
         run: |
           git config user.name "supraveghere24h-bot"
           git config user.email "contact@supraveghere24h.ro"
-          git add produs sitemap.xml
+          git add produs sitemap.xml google-feed.xml
           if git diff --cached --quiet; then echo "Nicio schimbare"; exit 0; fi
           git commit -m "Pagini produse actualizate"
           git pull --rebase -q origin main
