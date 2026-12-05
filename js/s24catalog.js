@@ -198,6 +198,9 @@
     [pm, cartEl].forEach(function (o) { o.addEventListener('click', function (e) { if (e.target === o || e.target.closest('[data-close]')) closeAll(); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
     pm.addEventListener('click', function (e) {
+      var tb = e.target.closest('[data-tab]'); if (tb) { var k = tb.getAttribute('data-tab');
+        [].forEach.call(pm.querySelectorAll('[data-tab]'), function (b) { var on = b === tb; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+        [].forEach.call(pm.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.getAttribute('data-pane') !== k; }); return; }
       var th = e.target.closest('[data-ph]'); if (th) { var mi = pm.querySelector('.s24x-pm-img img'); if (mi) mi.src = th.getAttribute('data-ph');
         [].forEach.call(pm.querySelectorAll('[data-ph]'), function (b) { b.setAttribute('aria-pressed', b === th ? 'true' : 'false'); }); return; }
       var q = pm.querySelector('.s24x-qty input'); if (!q) return;
@@ -216,6 +219,15 @@
     [pm, cartEl].forEach(function (o) { if (o && !o.hidden) { o.classList.remove('on'); o.hidden = true; } });
     document.documentElement.classList.remove('s24x-lock'); if (!keepFocus && lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
   }
+  function pmInfo(x) {   // fila „Descriere” (text + ce conține pachetul) și fila „Specificații tehnice”
+    var sp = (x.specs || []).length ? '<ul class="s24x-spec s24x-spec-l">' + x.specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '';
+    var ds = ((x.desc || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('')) + ((x.pack || []).length ? '<h4>Pachetul conține</h4><ul class="s24x-pack">' + x.pack.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '');
+    if (!ds) return sp ? '<h3 class="s24x-pm-h3">Specificații tehnice</h3>' + sp : '';
+    return '<div class="s24x-tabs" role="tablist" aria-label="Informații produs"><button type="button" role="tab" id="s24x-t-d" aria-controls="s24x-p-d" aria-selected="true" data-tab="d">Descriere</button>' +
+      (sp ? '<button type="button" role="tab" id="s24x-t-s" aria-controls="s24x-p-s" aria-selected="false" tabindex="-1" data-tab="s">Specificații tehnice</button>' : '') + '</div>' +
+      '<div class="s24x-pane s24x-desc" role="tabpanel" id="s24x-p-d" aria-labelledby="s24x-t-d" data-pane="d">' + ds + '</div>' +
+      (sp ? '<div class="s24x-pane" role="tabpanel" id="s24x-p-s" aria-labelledby="s24x-t-s" data-pane="s" hidden>' + sp + '</div>' : '');
+  }
   function openProduct(x) {
     ensureUi(); var img = x.photo || FALLBACK[x.cat] || 'images/kit-hilook-8.svg', av = AV[x.avail];
     var phs = (x.photos && x.photos.length > 1) ? x.photos : null;
@@ -228,7 +240,7 @@
         '<div class="s24x-pm-act"><div class="s24x-qty"><button type="button" data-q="-1" aria-label="Mai puține">−</button><input type="number" value="1" min="1" max="99" inputmode="numeric" aria-label="Cantitate"><button type="button" data-q="1" aria-label="Mai multe">+</button></div>' +
         '<button type="button" class="s24x-add s24x-add-l" data-padd="' + esc(x.id) + '">' + I.cart + '<span>Adaugă în coș</span></button></div></div>'
         : '<div class="s24x-pm-buy"><div><div class="s24x-ask">Preț la cerere</div></div><a href="' + (document.getElementById('contact') ? '#contact' : 'contact.html') + '" class="s24x-add s24x-add-l" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a></div>') +
-      ((x.specs || []).length ? '<h3 class="s24x-pm-h3">Caracteristici</h3><ul class="s24x-spec s24x-spec-l">' + x.specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
+      pmInfo(x) +
       (x.datasheet ? '<a class="s24x-pdf" href="' + esc(x.datasheet) + '" target="_blank" rel="noopener">' + I.pdf + 'Fișa tehnică (PDF)</a>' : '') +
       '<ul class="s24x-pm-notes" role="list">' + (priced(x) ? '<li>' + I.shield + 'Garanție 2 ani · factură fiscală</li><li>' + I.truck + 'Livrare prin curier în 1–3 zile lucrătoare</li>' : '') +
       '<li>' + I.tool + 'Vrei și montaj? <a href="' + (document.getElementById('contact') ? '#contact' : 'contact.html') + '" data-ofr="' + esc('montaj pentru ' + [x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă cu montaj</a></li></ul></div>';

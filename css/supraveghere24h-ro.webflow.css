@@ -2636,3 +2636,14 @@ html.s24x-lock { overflow: hidden; }
 .s24x-pm-th button[aria-pressed="true"] { border-color: #F5A100; box-shadow: 0 0 0 2px rgba(245,161,0,.25); }
 .s24x-pm-th button:focus-visible { outline: 3px solid #F5A100; outline-offset: 1px; }
 @media screen and (max-width: 767px) { .s24x-pm-gal { border-right: 0; border-bottom: 1px solid #EEF1F5; } .s24x-pm-gal .s24x-pm-img { border-bottom: 0; } .s24x-pm-th { flex-wrap: nowrap; justify-content: flex-start; padding: 0 12px 12px; } .s24x-pm-th button { width: 52px; height: 52px; } }
+
+/* file „Descriere” / „Specificații tehnice” în fereastra produsului */
+.s24x-tabs { display: flex; gap: 4px; margin: 22px 0 0; border-bottom: 1px solid #E6EAF0; }
+.s24x-tabs button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: #5B6B7C; padding: 10px 14px; border-radius: 10px 10px 0 0; cursor: pointer; margin-bottom: -1px; border-bottom: 2px solid transparent; }
+.s24x-tabs button:hover { color: #0D1F33; }
+.s24x-tabs button[aria-selected="true"] { color: #0D1F33; border-bottom-color: #F5A100; }
+.s24x-tabs button:focus-visible { outline: 3px solid #F5A100; outline-offset: -3px; }
+.s24x-pane { padding-top: 14px; }
+.s24x-desc p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: #3B4A5A; }
+.s24x-desc h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 800; color: #0D1F33; text-transform: uppercase; letter-spacing: .04em; }
+.s24x-pack { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #3B4A5A; }
