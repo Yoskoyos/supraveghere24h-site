@@ -1,0 +1,27 @@
+name: Pagini produse
+on:
+  schedule:
+    - cron: '17 3 * * *'   # zilnic, ~05:17 ora României
+  workflow_dispatch:
+  push:
+    paths: ['scripts/produse.mjs', 'echipamente.html', '.github/workflows/produse.yml']
+permissions:
+  contents: write
+concurrency: { group: produse, cancel-in-progress: false }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: node scripts/produse.mjs
+      - name: Salvează paginile
+        run: |
+          git config user.name "supraveghere24h-bot"
+          git config user.email "contact@supraveghere24h.ro"
+          git add produs sitemap.xml
+          if git diff --cached --quiet; then echo "Nicio schimbare"; exit 0; fi
+          git commit -m "Pagini produse actualizate"
+          git pull --rebase -q origin main
+          git push

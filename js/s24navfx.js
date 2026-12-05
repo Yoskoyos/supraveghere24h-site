@@ -59,7 +59,7 @@
 (function () {
   var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 7H6"/></svg>';
   function count() { try { return (JSON.parse(localStorage.getItem('s24cart') || '[]') || []).reduce(function (t, x) { return t + (x && x.qty > 0 ? +x.qty : 0); }, 0); } catch (e) { return 0; } }
-  function mk(cls) { var a = document.createElement('a'); a.href = 'cos.html'; a.className = cls; a.hidden = true; a.innerHTML = SVG + '<i class="s24-cartn"></i>';
+  function mk(cls) { var a = document.createElement('a'); a.href = '/cos.html'; a.className = cls; a.hidden = true; a.innerHTML = SVG + '<i class="s24-cartn"></i>';
     a.addEventListener('click', function (e) { if (window.s24openCart) { e.preventDefault(); window.s24openCart(); } }); return a; }
   var d, m;
   function upd() {

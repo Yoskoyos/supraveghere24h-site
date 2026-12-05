@@ -13,7 +13,7 @@
     alm: [['alarmkit', 'Kituri'], ['alarmacc', 'Accesorii']], vid: [['vikit', 'Kituri'], ['viacc', 'Accesorii']] };
   var SUBN = { bullet: 'Cameră bullet', dome: 'Cameră dome / turret', ptz: 'Cameră rotativă', wifi: 'Cameră Wi-Fi', kit: 'Kit supraveghere', hdd: 'Hard disk', microsd: 'Card microSD', switch: 'Switch PoE', router: 'Router', sursa: 'Sursă de alimentare', alimentator: 'Alimentator', ups: 'UPS', doza: 'Doză de joncțiune', rack: 'Rack', cablu: 'Cablu', accesorii: 'Accesorii de montaj', alarmkit: 'Kit alarmă', alarmacc: 'Accesoriu alarmă', vikit: 'Kit videointerfon', viacc: 'Accesoriu videointerfon' };
   function catName(x) { var c = ['exterior', 'interior', 'lift'].indexOf(x.cat) >= 0; return SUBN[x.sub] ? SUBN[x.sub] + (c && x.sub !== 'kit' ? ' · ' + (x.cat === 'lift' ? 'lift' : x.cat) : '') : (CAT[x.cat] || ''); }
-  var FALLBACK = { exterior: 'images/cam-hilook-bullet.svg', interior: 'images/cam-hilook-turret.svg', lift: 'images/cam-hilook-turret.svg' };
+  var FALLBACK = { exterior: '/images/cam-hilook-bullet.svg', interior: '/images/cam-hilook-turret.svg', lift: '/images/cam-hilook-turret.svg' };
   var AV = { stoc: ['În stoc', 'ok'], furnizor: ['Livrare în 1–3 zile', 'soon'], comanda: ['La comandă', 'ord'] };
   var I = {
     cart: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 7H6"/></svg>',
@@ -28,6 +28,10 @@
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function slugify(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80); }
+  var SLUG = {};
+  function slugAll(L) { var used = {}; L.forEach(function (x) { var b = slugify([x.brand, x.model || x.name].filter(Boolean).join(' ')) || x.id, k = b; if (used[k]) k = b + '-' + String(x.id).slice(-4); used[k] = 1; SLUG[x.id] = k; }); }
+  function purl(x) { return SLUG[x.id] ? '/produs/' + SLUG[x.id] : ''; }
   function lei(n) { return (Math.round(n * 100) / 100).toLocaleString('ro-RO'); }
   function dmy(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? (+m[3]) + ' ' + ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'][+m[2] - 1] : ''; }
   function hasDisc(x) { return priced(x) && x.oldPrice > x.price; }
@@ -48,20 +52,20 @@
   });
 
   function card(x) {
-    var img = x.photo || FALLBACK[x.cat] || 'images/kit-hilook-8.svg', av = AV[x.avail];
+    var img = x.photo || FALLBACK[x.cat] || '/images/kit-hilook-8.svg', av = AV[x.avail];
     var specs = (x.specs || []).slice(0, 3);
     return '<article class="s24x-card" data-id="' + esc(x.id) + '">' +
       '<button type="button" class="s24x-media" data-open aria-label="Detalii: ' + esc(x.name) + '"><img src="' + esc(img) + '" alt="' + esc(x.name) + '" loading="lazy" width="400" height="300">' +
       (x.brand ? '<span class="s24x-brand">' + esc(x.brand) + '</span>' : '') + (hasDisc(x) ? '<span class="s24x-off">-' + x.disc + '%</span>' : '') + '</button>' +
       '<div class="s24x-body"><div class="s24x-cat">' + esc(catName(x)) + '</div>' +
-      '<h3 class="s24x-name"><button type="button" data-open>' + esc(x.name) + '</button></h3>' +
+      '<h3 class="s24x-name">' + (purl(x) ? '<a href="' + purl(x) + '">' + esc(x.name) + '</a>' : '<button type="button" data-open>' + esc(x.name) + '</button>') + '</h3>' +
       (x.model ? '<div class="s24x-sku">Cod: ' + esc(x.model) + '</div>' : '') +
       (specs.length ? '<ul class="s24x-spec">' + specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="s24x-foot">' + (priced(x)
         ? '<div class="s24x-pr">' + (hasDisc(x) ? '<s class="s24x-old">' + lei(x.oldPrice) + ' lei</s>' : '') + '<div class="s24x-price' + (hasDisc(x) ? ' s24x-red' : '') + '">' + lei(x.price) + '<small> lei</small></div>' + (av ? '<span class="s24x-av ' + av[1] + '">' + av[0] + '</span>' : '') + '</div>' +
           '<button type="button" class="s24x-add" data-add aria-label="Adaugă în coș: ' + esc(x.name) + '">' + I.cart + '<span>Adaugă</span></button>'
         : '<div class="s24x-pr"><div class="s24x-ask">Preț la cerere</div></div>' +
-          '<a href="' + (document.getElementById('contact') ? '#contact' : 'contact.html') + '" class="s24x-add s24x-add-o" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a>') +
+          '<a href="' + (document.getElementById('contact') ? '#contact' : '/contact.html') + '" class="s24x-add s24x-add-o" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a>') +
       '</div></div></article>';
   }
   function visible() {
@@ -229,21 +233,21 @@
       (sp ? '<div class="s24x-pane" role="tabpanel" id="s24x-p-s" aria-labelledby="s24x-t-s" data-pane="s" hidden>' + sp + '</div>' : '');
   }
   function openProduct(x) {
-    ensureUi(); var img = x.photo || FALLBACK[x.cat] || 'images/kit-hilook-8.svg', av = AV[x.avail];
+    ensureUi(); var img = x.photo || FALLBACK[x.cat] || '/images/kit-hilook-8.svg', av = AV[x.avail];
     var phs = (x.photos && x.photos.length > 1) ? x.photos : null;
     pm.querySelector('.s24x-pm-in').innerHTML = '<div class="s24x-pm-gal"><div class="s24x-pm-img"><img src="' + esc(img) + '" alt="' + esc(x.name) + '"></div>' +
       (phs ? '<div class="s24x-pm-th" role="group" aria-label="Poze produs">' + phs.map(function (u, i) { return '<button type="button" data-ph="' + esc(u) + '" aria-pressed="' + (i === 0) + '" aria-label="Poza ' + (i + 1) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
       '</div><div class="s24x-pm-txt">' +
-      '<div class="s24x-cat">' + esc([x.brand, catName(x)].filter(Boolean).join(' · ')) + '</div><h2 id="s24x-pm-h">' + esc(x.name) + '</h2>' + (x.model ? '<div class="s24x-sku">Cod produs: ' + esc(x.model) + '</div>' : '') +
+      '<div class="s24x-cat">' + esc([x.brand, catName(x)].filter(Boolean).join(' · ')) + '</div><h2 id="s24x-pm-h">' + esc(x.name) + '</h2>' + (purl(x) ? '<a class="s24x-pm-more" href="' + purl(x) + '">Vezi pagina produsului →</a>' : '') + (x.model ? '<div class="s24x-sku">Cod produs: ' + esc(x.model) + '</div>' : '') +
       (x.tagline ? '<p class="s24x-tag">' + esc(x.tagline) + '</p>' : '') +
       (priced(x) ? '<div class="s24x-pm-buy"><div>' + (hasDisc(x) ? '<div class="s24x-pmd"><s class="s24x-old">' + lei(x.oldPrice) + ' lei</s><span class="s24x-offi">-' + x.disc + '%</span>' + (x.discUntil ? '<span class="s24x-until">până la ' + dmy(x.discUntil) + '</span>' : '') + '</div>' : '') + '<div class="s24x-price s24x-price-l' + (hasDisc(x) ? ' s24x-red' : '') + '">' + lei(x.price) + '<small> lei</small></div>' + (av ? '<span class="s24x-av ' + av[1] + '">' + av[0] + '</span>' : '') + '</div>' +
         '<div class="s24x-pm-act"><div class="s24x-qty"><button type="button" data-q="-1" aria-label="Mai puține">−</button><input type="number" value="1" min="1" max="99" inputmode="numeric" aria-label="Cantitate"><button type="button" data-q="1" aria-label="Mai multe">+</button></div>' +
         '<button type="button" class="s24x-add s24x-add-l" data-padd="' + esc(x.id) + '">' + I.cart + '<span>Adaugă în coș</span></button></div></div>'
-        : '<div class="s24x-pm-buy"><div><div class="s24x-ask">Preț la cerere</div></div><a href="' + (document.getElementById('contact') ? '#contact' : 'contact.html') + '" class="s24x-add s24x-add-l" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a></div>') +
+        : '<div class="s24x-pm-buy"><div><div class="s24x-ask">Preț la cerere</div></div><a href="' + (document.getElementById('contact') ? '#contact' : '/contact.html') + '" class="s24x-add s24x-add-l" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a></div>') +
       pmInfo(x) +
       (x.datasheet ? '<a class="s24x-pdf" href="' + esc(x.datasheet) + '" target="_blank" rel="noopener">' + I.pdf + 'Fișa tehnică (PDF)</a>' : '') +
       '<ul class="s24x-pm-notes" role="list">' + (priced(x) ? '<li>' + I.shield + 'Garanție 2 ani · factură fiscală</li><li>' + I.truck + 'Livrare prin curier în 1–3 zile lucrătoare</li>' : '') +
-      '<li>' + I.tool + 'Vrei și montaj? <a href="' + (document.getElementById('contact') ? '#contact' : 'contact.html') + '" data-ofr="' + esc('montaj pentru ' + [x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă cu montaj</a></li></ul></div>';
+      '<li>' + I.tool + 'Vrei și montaj? <a href="' + (document.getElementById('contact') ? '#contact' : '/contact.html') + '" data-ofr="' + esc('montaj pentru ' + [x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă cu montaj</a></li></ul></div>';
     show(pm);
   }
   // ── coșul lateral ──
@@ -251,7 +255,7 @@
     var c = cartGet(), sub = 0, n = 0, rows = c.map(function (it) {
       var x = BYID[it.id]; if (!x || !priced(x)) return '';
       sub += x.price * it.qty; n += it.qty;
-      return '<div class="s24x-ci" data-cid="' + esc(x.id) + '"><img src="' + esc(x.photo || FALLBACK[x.cat] || 'images/kit-hilook-8.svg') + '" alt=""><div class="s24x-ci-t"><b>' + esc(x.name) + '</b><span>' + lei(x.price) + ' lei / buc.</span>' +
+      return '<div class="s24x-ci" data-cid="' + esc(x.id) + '"><img src="' + esc(x.photo || FALLBACK[x.cat] || '/images/kit-hilook-8.svg') + '" alt=""><div class="s24x-ci-t"><b>' + esc(x.name) + '</b><span>' + lei(x.price) + ' lei / buc.</span>' +
         '<div class="s24x-qty s24x-qty-s"><button type="button" data-cq="-1" aria-label="Mai puține">−</button><output>' + it.qty + '</output><button type="button" data-cq="1" aria-label="Mai multe">+</button></div></div>' +
         '<div class="s24x-ci-r"><b>' + lei(x.price * it.qty) + ' lei</b><button type="button" data-rm>Șterge</button></div></div>';
     }).join('');
@@ -260,13 +264,47 @@
     var left = SHOP.freeOver ? SHOP.freeOver - sub : 0;
     cartEl.querySelector('.s24x-df').innerHTML = n ? '<div class="s24x-sum"><span>Subtotal (' + n + ' buc.)</span><b>' + lei(sub) + ' lei</b></div>' +
       (SHOP.freeOver ? '<div class="s24x-ship">' + (left > 0 ? 'Mai adaugă <b>' + lei(left) + ' lei</b> pentru transport gratuit' : '<b>Transport gratuit</b> prin curier') + '<i style="--p:' + Math.min(100, Math.round(sub / SHOP.freeOver * 100)) + '%"></i></div>' : '') +
-      '<a class="s24x-add s24x-add-l s24x-go" href="cos.html">Finalizează comanda</a><button type="button" class="s24x-cont" data-close>Continuă cumpărăturile</button>'
+      '<a class="s24x-add s24x-add-l s24x-go" href="/cos.html">Finalizează comanda</a><button type="button" class="s24x-cont" data-close>Continuă cumpărăturile</button>'
       : '<button type="button" class="s24x-cont" data-close>Înapoi la produse</button>';
   }
   function openCart(added) { ensureUi(); renderCart(added); show(cartEl); }
-  window.s24openCart = function () { if (SHOP.on) openCart(); else location.href = 'cos.html'; };
+  window.s24openCart = function () { if (SHOP.on) openCart(); else location.href = '/cos.html'; };
 
+  // ── pagina separată a unui produs (/produs/<slug>): conținutul e generat static; aici se actualizează prețul și merge coșul ──
+  function buyHtml(x) {
+    var av = AV[x.avail];
+    return priced(x) ? '<div class="s24x-pm-buy"><div>' + (hasDisc(x) ? '<div class="s24x-pmd"><s class="s24x-old">' + lei(x.oldPrice) + ' lei</s><span class="s24x-offi">-' + x.disc + '%</span>' + (x.discUntil ? '<span class="s24x-until">până la ' + dmy(x.discUntil) + '</span>' : '') + '</div>' : '') + '<div class="s24x-price s24x-price-l' + (hasDisc(x) ? ' s24x-red' : '') + '">' + lei(x.price) + '<small> lei</small></div>' + (av ? '<span class="s24x-av ' + av[1] + '">' + av[0] + '</span>' : '') + '</div>' +
+        '<div class="s24x-pm-act"><div class="s24x-qty"><button type="button" data-q="-1" aria-label="Mai puține">−</button><input type="number" value="1" min="1" max="99" inputmode="numeric" aria-label="Cantitate"><button type="button" data-q="1" aria-label="Mai multe">+</button></div>' +
+        '<button type="button" class="s24x-add s24x-add-l" data-padd="' + esc(x.id) + '">' + I.cart + '<span>Adaugă în coș</span></button></div></div>'
+      : '<div class="s24x-pm-buy"><div><div class="s24x-ask">Preț la cerere</div></div><a href="#contact" class="s24x-add s24x-add-l" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a></div>';
+  }
+  function productPage(root) {
+    var id = root.getAttribute('data-s24p');
+    root.addEventListener('click', function (e) {
+      var tb = e.target.closest('[data-tab]'); if (tb) { var k = tb.getAttribute('data-tab');
+        [].forEach.call(root.querySelectorAll('[data-tab]'), function (b) { var on = b === tb; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+        [].forEach.call(root.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.getAttribute('data-pane') !== k; }); return; }
+      var th = e.target.closest('[data-ph]'); if (th) { var mi = root.querySelector('.s24x-pm-img img'); if (mi) mi.src = th.getAttribute('data-ph');
+        [].forEach.call(root.querySelectorAll('[data-ph]'), function (b) { b.setAttribute('aria-pressed', b === th ? 'true' : 'false'); }); return; }
+      var o = e.target.closest('[data-ofr]'); if (o) { var m = document.querySelector('#contact textarea'); if (m && !m.value) m.value = 'Bună ziua, aș dori o ofertă pentru ' + o.getAttribute('data-ofr') + '.'; return; }
+      var ra = e.target.closest('[data-radd]'); if (ra) { var rid = ra.getAttribute('data-radd'); if (BYID[rid] && priced(BYID[rid])) { e.preventDefault(); cartAdd(rid, 1); openCart(BYID[rid]); } return; }
+      var q = root.querySelector('.s24x-qty input'); if (!q) return;
+      var d = e.target.closest('[data-q]'); if (d) { q.value = Math.max(1, Math.min(99, (+q.value || 1) + (+d.getAttribute('data-q')))); return; }
+      var a = e.target.closest('[data-padd]'); if (a && BYID[id]) { cartAdd(id, Math.max(1, Math.min(99, +q.value || 1))); openCart(BYID[id]); }
+    });
+    if (!window.fetch) return;
+    fetch(API, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return; SHOP = d.shop && d.shop.on ? d.shop : { on: false }; ALL = d.items || []; ALL.forEach(function (x) { BYID[x.id] = x; }); slugAll(ALL);
+      if (SHOP.on) { document.documentElement.setAttribute('data-shop', 'on'); try { window.dispatchEvent(new Event('s24cart')); } catch (e) {} }
+      var x = BYID[id], slot = root.querySelector('[data-pbuy]');
+      if (!x) { if (slot) slot.innerHTML = '<div class="s24x-pm-buy"><div><div class="s24x-ask">Produsul nu mai este disponibil</div></div><a href="/echipamente" class="s24x-add s24x-add-l">Vezi magazinul</a></div>'; return; }
+      if (slot) slot.innerHTML = buyHtml(x);
+      [].forEach.call(root.querySelectorAll('[data-rp]'), function (el) { var y = BYID[el.getAttribute('data-rp')]; if (!y) { var c = el.closest('.s24p-rc'); if (c) c.remove(); return; }
+        el.innerHTML = priced(y) ? (hasDisc(y) ? '<s class="s24x-old">' + lei(y.oldPrice) + ' lei</s> ' : '') + '<b' + (hasDisc(y) ? ' class="s24x-red"' : '') + '>' + lei(y.price) + ' lei</b>' : '<b>Preț la cerere</b>'; });
+    }).catch(function () {});
+  }
   function run() {
+    var pp = document.querySelector('[data-s24p]'); if (pp) { productPage(pp); return; }
     box = document.getElementById('camere-ip'); if (!box) return;
     var slot = box.querySelector('.s24-cat-items') || box, cats = (box.getAttribute('data-cats') || '').split(',').filter(Boolean);
     var title = (box.querySelector('.s24-block-h') || {}).textContent || 'Echipamente';
@@ -280,7 +318,7 @@
       if (!pre && /kit-uri/.test(location.pathname)) pre = ['cam', 'kit'];
       if (pre) { state.g = pre[0]; state.s = pre[1]; }
       if (!ALL.length) { slot.innerHTML = empty; return; }
-      SHOP = d.shop && d.shop.on ? d.shop : { on: false }; ALL.forEach(function (x) { BYID[x.id] = x; });
+      SHOP = d.shop && d.shop.on ? d.shop : { on: false }; ALL.forEach(function (x) { BYID[x.id] = x; }); slugAll(d.items || []);
       (d.items || []).forEach(function (x) { BYID[x.id] = x; });
       if (SHOP.on) { document.documentElement.setAttribute('data-shop', 'on'); try { window.dispatchEvent(new Event('s24cart')); } catch (e) {}
         var p = document.querySelector('.s24-shop-p'); if (p) p.textContent = 'Camere IP, NVR-uri, hard disk-uri și accesorii HiLook, Hikvision și Dahua — aceleași echipamente pe care le montăm noi. Le poți cumpăra cu factură și livrare prin curier, iar pentru blocuri sunt incluse în abonament.'; }
