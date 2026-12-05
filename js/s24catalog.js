@@ -160,9 +160,7 @@
       '<div class="s24x-tools"><div class="s24x-r1"><button type="button" class="s24x-catbtn" aria-expanded="false" aria-haspopup="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Categorii</button>' + chips + '</div><div class="s24x-tr"><label class="s24x-search">' + I.search + '<input type="search" placeholder="Caută model, rezoluție…" aria-label="Caută în echipamente" autocomplete="off"></label>' +
       '<select class="s24x-sort" aria-label="Ordonează">' + '<option value="rec">Recomandate</option>' + (SHOP.on ? '<option value="pa">Preț crescător</option><option value="pd">Preț descrescător</option>' : '') + '<option value="nm">Nume (A–Z)</option></select></div></div>' +
       '<div class="s24x-mega" hidden>' + megaHtml(present) + '</div>' +
-      '<div class="s24x-subs" role="group" aria-label="Filtrează după tip" hidden></div><div class="s24x-grid"></div>' +
-      (SHOP.on ? '<p class="s24x-legal">Prețuri finale în lei. YCA SOLUTIONS S.R.L. nu este plătitoare de TVA. Prețul tăiat este cel mai mic preț practicat pe site în cele 30 de zile dinaintea reducerii. Pentru blocuri, aceleași echipamente sunt incluse în <a href="oferta-asociatii.html">abonamentul lunar</a>, cu montaj și mentenanță.</p>'
-        : '<p class="s24x-legal">Pentru blocuri, echipamentele sunt incluse în <a href="oferta-asociatii.html">abonamentul lunar</a>, fără investiție inițială. Pentru firme și case facem ofertă personalizată.</p>');
+      '<div class="s24x-subs" role="group" aria-label="Filtrează după tip" hidden></div><div class="s24x-grid"></div>';
     box.addEventListener('click', function (e) {
       if (e.target.closest('.s24x-catbtn')) { megaOpen(box.querySelector('.s24x-mega').hidden); return; }
       var mg = e.target.closest('[data-mg]');
