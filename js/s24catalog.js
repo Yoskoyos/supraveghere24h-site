@@ -320,11 +320,16 @@
         [].forEach.call(root.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.getAttribute('data-pane') !== k; }); return; }
       if (e.target.closest('[data-ph]')) return;
       var o = e.target.closest('[data-ofr]'); if (o) { var m = document.querySelector('#contact textarea'); if (m && !m.value) m.value = 'Bună ziua, aș dori o ofertă pentru ' + o.getAttribute('data-ofr') + '.'; return; }
+      var cg = e.target.closest('[data-car-go]'); if (cg) { var tr = cg.parentNode.querySelector('.s24p-rel-s'); if (tr) tr.scrollBy({ left: (+cg.getAttribute('data-car-go')) * tr.clientWidth * .9, behavior: 'smooth' }); return; }
       var ra = e.target.closest('[data-radd]'); if (ra) { var rid = ra.getAttribute('data-radd'); if (BYID[rid] && priced(BYID[rid])) { e.preventDefault(); cartAdd(rid, 1); openCart(BYID[rid]); } return; }
       var q = root.querySelector('.s24x-qty input'); if (!q) return;
       var d = e.target.closest('[data-q]'); if (d) { q.value = Math.max(1, Math.min(99, (+q.value || 1) + (+d.getAttribute('data-q')))); return; }
       var a = e.target.closest('[data-padd]'); if (a && BYID[id]) { cartAdd(id, Math.max(1, Math.min(99, +q.value || 1))); openCart(BYID[id]); }
     });
+    [].forEach.call(root.querySelectorAll('[data-car]'), function (c) { var tr = c.querySelector('.s24p-rel-s'), p = c.querySelector('.s24p-cb-p'), n = c.querySelector('.s24p-cb-n'); if (!tr) return;
+      var upd = function () { var mx = tr.scrollWidth - tr.clientWidth - 4; p.hidden = tr.scrollLeft <= 4; n.hidden = tr.scrollLeft >= mx; };
+      tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); });
+    root.addEventListener('keydown', function (e) { var ra = e.target.closest && e.target.closest('.s24p-rc-add'); if (ra && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ra.click(); } });
     if (!window.fetch) return;
     fetch(API, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return; SHOP = d.shop && d.shop.on ? d.shop : { on: false }; ALL = d.items || []; ALL.forEach(function (x) { BYID[x.id] = x; }); slugAll(ALL);

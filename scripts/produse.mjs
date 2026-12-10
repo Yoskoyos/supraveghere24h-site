@@ -27,22 +27,56 @@ const hasDisc = x => priced(x) && x.oldPrice > x.price;
 const fam = b => (b === 'HiLook' || b === 'Hikvision') ? 'hik' : b;
 const photo = x => x.photo || '/images/kit-hilook-8.svg';
 
+// Produse compatibile: ce se cumpără împreună cu produsul (reguli pe tip; alarmele și videointerfoanele doar în aceeași familie de brand)
+const M = y => String(y.model || y.sku || '').toUpperCase(), N = y => String(y.name || '');
+const analog = y => isCam(y) && (/^(THC|HAC|DS-2CE|TC-A)/.test(M(y)) || /turbo ?hd|hdcvi|analogic/i.test(N(y)));
+const dvr = y => y.cat === 'nvr' && (/^(DVR|XVR|IDS-72|DS-72)/.test(M(y)) || /\b(dvr|xvr)\b/i.test(N(y)));
+const ipNvr = y => y.cat === 'nvr' && !dvr(y);
+const wifiCam = y => isCam(y) && (y.sub === 'wifi' || /wi-?fi|4g|baterie|solar/i.test(N(y)));
+const ipCam = y => isCam(y) && y.sub !== 'kit' && !analog(y) && !wifiCam(y);
+const poeSw = y => y.sub === 'switch' && /poe/i.test(N(y)) && !/injector|extender/i.test(N(y));
+const hdd = y => y.cat === 'hdd' && y.sub === 'hdd';
+const sd = y => y.sub === 'microsd';
+const utp = y => y.sub === 'cablu' && /utp|ftp|cat ?5|cat ?6/i.test(N(y));
+const coax = y => y.sub === 'cablu' && /coaxial|rg6|rg59/i.test(N(y));
+const sursa = y => y.sub === 'sursa' && /12 ?v/i.test(N(y));
+const solar = y => /panou solar/i.test(N(y)) && !isCam(y);
+function compat(x, others) {
+  const L = others.filter(y => y.price > 0), used = new Set(), out = [];
+  const near = (a, b) => (fam(b.brand) === fam(x.brand)) - (fam(a.brand) === fam(x.brand)) || Math.abs((a.price || 0) - (x.price || 0) * .6) - Math.abs((b.price || 0) - (x.price || 0) * .6);
+  const add = (f, n, sameFam) => { for (const y of L.filter(y => f(y) && !used.has(y.id) && (!sameFam || fam(y.brand) === fam(x.brand))).sort(near).slice(0, n)) { used.add(y.id); out.push(y); } };
+  if (x.sub === 'kit' && isCam(x)) { add(hdd, 2); add(y => y.sub === 'doza', 2); add(y => y.sub === 'ups', 1); add(y => y.cat === 'monitor', 1); }
+  else if (analog(x)) { add(dvr, 2); add(hdd, 1); add(coax, 1); add(sursa, 2); add(y => y.sub === 'doza', 1); add(y => /balun/i.test(N(y)), 1); }
+  else if (wifiCam(x)) { add(sd, 3); if (/baterie|solar/i.test(N(x))) add(solar, 2, true); add(y => y.sub === 'router', 1); }
+  else if (ipCam(x)) { add(ipNvr, 2); add(hdd, 2); add(poeSw, 2); add(y => y.sub === 'doza', 1); add(utp, 1); }
+  else if (dvr(x)) { add(hdd, 2); add(analog, 3); add(coax, 1); add(sursa, 1); add(y => y.cat === 'monitor', 1); }
+  else if (ipNvr(x)) { add(hdd, 2); add(ipCam, 3); add(poeSw, 1); add(y => y.sub === 'ups', 1); add(y => y.cat === 'monitor', 1); }
+  else if (hdd(x)) { add(ipNvr, 3); add(dvr, 2); add(y => y.sub === 'ups', 1); }
+  else if (sd(x)) add(wifiCam, 6);
+  else if (x.sub === 'switch') { add(ipCam, 3); add(ipNvr, 2); add(utp, 1); add(y => y.sub === 'ups', 1); }
+  else if (x.sub === 'ups') { add(ipNvr, 2); add(poeSw, 2); add(y => y.sub === 'router', 1); }
+  else if (x.sub === 'sursa' || x.sub === 'alimentator') { if (solar(x)) add(y => wifiCam(y) && /baterie|solar/i.test(N(y)), 4, true); else { add(analog, 3); add(dvr, 2); } }
+  else if (x.cat === 'monitor') { add(ipNvr, 2); add(dvr, 2); }
+  else if (x.sub === 'doza') { add(y => isCam(y) && y.sub !== 'wifi', 6, true); add(y => isCam(y) && y.sub !== 'wifi', 6 - out.length); }
+  else if (x.sub === 'cablu') { if (coax(x)) { add(analog, 3); add(dvr, 2); } else { add(ipCam, 3); add(poeSw, 2); add(ipNvr, 1); } }
+  else if (x.sub === 'router') { add(wifiCam, 3); add(ipNvr, 1); }
+  else if (x.cat === 'alarma') { const wl = /wireless/i.test(N(x)), b = y => y.cat === 'alarma' && y.brand === x.brand && !(wl && /cu fir|cablat/i.test(N(y))), cen = y => /central|hub|kit/i.test(N(y));
+    if (x.sub === 'alarmkit' || cen(x)) add(y => b(y) && y.sub === 'alarmacc' && !cen(y), 8); else { add(y => b(y) && (y.sub === 'alarmkit' || cen(y)), 2); add(y => b(y) && y.sub === 'alarmacc' && !cen(y), 6); } }
+  else if (x.cat === 'interfon') { const b = y => y.cat === 'interfon' && fam(y.brand) === fam(x.brand); if (x.sub === 'vikit') add(y => b(y) && y.sub === 'viacc', 6); else { add(y => b(y) && y.sub === 'vikit', 3); add(y => b(y) && y.sub === 'viacc', 3); } add(sd, 1); }
+  else if (x.cat === 'rack') { add(y => y.cat === 'rack' && y.sub !== x.sub, 4); add(poeSw, 2); }
+  return out.slice(0, 8);
+}
+
 function related(x) {
   const others = items.filter(y => y.id !== x.id && y.photo);
   const pick = (L, n) => L.slice(0, n);
   const same = others.filter(y => y.cat === x.cat && (y.sub || '') === (x.sub || '')).sort((a, b) => (fam(b.brand) === fam(x.brand)) - (fam(a.brand) === fam(x.brand)) || Math.abs((a.price || 0) - (x.price || 0)) - Math.abs((b.price || 0) - (x.price || 0)));
-  let match = [];
-  const byFam = L => L.sort((a, b) => (fam(b.brand) === fam(x.brand)) - (fam(a.brand) === fam(x.brand)));
-  if (isCam(x) && x.sub !== 'kit' && x.sub !== 'wifi') match = [...pick(byFam(others.filter(y => y.cat === 'nvr')), 1), ...pick(others.filter(y => y.cat === 'hdd' && y.sub === 'hdd'), 1), ...pick(byFam(others.filter(y => y.sub === 'doza')), 1), ...pick(others.filter(y => y.sub === 'switch'), 1)];
-  else if (x.cat === 'nvr') match = [...pick(others.filter(y => y.cat === 'hdd' && y.sub === 'hdd'), 2), ...pick(byFam(others.filter(y => isCam(y) && y.sub !== 'kit' && y.sub !== 'wifi')), 2)];
-  else if (x.cat === 'hdd' && x.sub === 'hdd') match = pick(others.filter(y => y.cat === 'nvr'), 4);
-  else if (x.sub === 'alarmkit') match = pick(byFam(others.filter(y => y.sub === 'alarmacc' && y.brand === x.brand)), 4);
-  else if (x.sub === 'vikit') match = pick(others.filter(y => y.sub === 'viacc' && y.brand === x.brand), 4);
+  const match = compat(x, others);
   const mids = new Set(match.map(y => y.id));
   return { match, same: pick(same.filter(y => !mids.has(y.id)), 4) };
 }
 
-const rcard = y => `<a class="s24p-rc" href="/produs/${SLUG[y.id]}"><span class="s24p-rc-img"><img src="${esc(photo(y))}" alt="${esc(y.name)}" loading="lazy" width="300" height="225"></span><span class="s24p-rc-b"><span class="s24p-rc-c">${esc(catName(y))}</span><span class="s24p-rc-n">${esc(y.name)}</span><span class="s24p-rc-p" data-rp="${esc(y.id)}">${priced(y) ? (hasDisc(y) ? `<s class="s24x-old">${lei(y.oldPrice)} lei</s> ` : '') + `<b${hasDisc(y) ? ' class="s24x-red"' : ''}>${lei(y.price)} lei</b>` : '<b>Preț la cerere</b>'}</span></span></a>`;
+const rcard = (y, addBtn) => `<a class="s24p-rc" href="/produs/${SLUG[y.id]}"><span class="s24p-rc-img"><img src="${esc(photo(y))}" alt="${esc(y.name)}" loading="lazy" width="300" height="225"></span><span class="s24p-rc-b"><span class="s24p-rc-c">${esc(catName(y))}</span><span class="s24p-rc-n">${esc(y.name)}</span><span class="s24p-rc-p" data-rp="${esc(y.id)}">${priced(y) ? (hasDisc(y) ? `<s class="s24x-old">${lei(y.oldPrice)} lei</s> ` : '') + `<b${hasDisc(y) ? ' class="s24x-red"' : ''}>${lei(y.price)} lei</b>` : '<b>Preț la cerere</b>'}</span>${addBtn && priced(y) ? `<span class="s24p-rc-add" role="button" tabindex="0" data-radd="${esc(y.id)}">Adaugă în coș</span>` : ''}</span></a>`;
 
 const ICON = {
   cart: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>',
@@ -91,7 +125,7 @@ function page(x, tpl) {
           <ul class="s24x-pm-notes" role="list">${priced(x) ? `<li>${ICON.shield}Garanție 2 ani · factură fiscală</li><li>${ICON.truck}Livrare prin curier în 1–3 zile lucrătoare</li>` : ''}<li>${ICON.tool}Vrei și montaj? <a href="#contact" data-ofr="${esc('montaj pentru ' + [x.brand, x.model || x.name].filter(Boolean).join(' '))}">Cere ofertă cu montaj</a></li></ul>
         </div>
       </article>
-      ${r.match.length ? `<h2 class="s24p-rh">Se potrivește cu</h2><div class="s24p-rel">${r.match.map(rcard).join('')}</div>` : ''}
+      ${r.match.length ? `<h2 class="s24p-rh">Produse compatibile</h2><div class="s24p-car" data-car><button type="button" class="s24p-cb s24p-cb-p" data-car-go="-1" aria-label="Înapoi" hidden>‹</button><div class="s24p-rel s24p-rel-s">${r.match.map(y => rcard(y, true)).join('')}</div><button type="button" class="s24p-cb s24p-cb-n" data-car-go="1" aria-label="Înainte" hidden>›</button></div>` : ''}
       ${r.same.length ? `<h2 class="s24p-rh">Produse asemănătoare</h2><div class="s24p-rel">${r.same.map(rcard).join('')}</div>` : ''}
       <p class="s24p-back"><a href="/echipamente">← Înapoi la magazin</a></p>
     </div>
