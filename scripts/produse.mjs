@@ -95,6 +95,8 @@ function buy(x) {
 
 /* Informații GPSR (Regulamentul UE 2023/988, art. 19): producător, persoana responsabilă în UE, avertismente.
    Datele sunt luate din declarațiile de conformitate / paginile oficiale ale producătorilor. */
+// Oprit la cererea utilizatorului (10.12.2026). Pune GPSR_ON = true ca să reapară tabul „Siguranță și producător”.
+const GPSR_ON = false;
 const HIK = { m: 'Hangzhou Hikvision Digital Technology Co., Ltd., No. 555 Qianmo Road, Binjiang District, Hangzhou 310052, China', w: 'www.hikvision.com', eu: 'Hikvision Europe B.V., Dirk Storklaan 3, 2132 PX Hoofddorp, Țările de Jos · sales.eu@hikvision.com' };
 const MFR = {
   Hikvision: HIK, HiLook: HIK,
@@ -126,10 +128,10 @@ function gpsr(x) {
 function info(x) {
   const sp = (x.specs || []).length ? `<ul class="s24x-spec s24x-spec-l">${x.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
   const ds = (x.desc || []).map(p => `<p>${esc(p)}</p>`).join('') + ((x.pack || []).length ? `<h2 class="s24p-h4">Pachetul conține</h2><ul class="s24x-pack">${x.pack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '');
-  const gs = gpsr(x);
-  if (!ds) return (sp ? `<h2 class="s24x-pm-h3">Specificații tehnice</h2>${sp}` : '') + `<h2 class="s24x-pm-h3">Siguranță și producător</h2>${gs}`;
-  return `<div class="s24x-tabs" role="tablist" aria-label="Informații produs"><button type="button" role="tab" id="s24x-t-d" aria-controls="s24x-p-d" aria-selected="true" data-tab="d">Descriere</button>${sp ? '<button type="button" role="tab" id="s24x-t-s" aria-controls="s24x-p-s" aria-selected="false" tabindex="-1" data-tab="s">Specificații tehnice</button>' : ''}<button type="button" role="tab" id="s24x-t-g" aria-controls="s24x-p-g" aria-selected="false" tabindex="-1" data-tab="g">Siguranță și producător</button></div>` +
-    `<div class="s24x-pane s24x-desc" role="tabpanel" id="s24x-p-d" aria-labelledby="s24x-t-d" data-pane="d">${ds}</div>` + (sp ? `<div class="s24x-pane" role="tabpanel" id="s24x-p-s" aria-labelledby="s24x-t-s" data-pane="s" hidden>${sp}</div>` : '') + `<div class="s24x-pane" role="tabpanel" id="s24x-p-g" aria-labelledby="s24x-t-g" data-pane="g" hidden>${gs}</div>`;
+  const gs = GPSR_ON ? gpsr(x) : '';
+  if (!ds) return (sp ? `<h2 class="s24x-pm-h3">Specificații tehnice</h2>${sp}` : '') + (gs ? `<h2 class="s24x-pm-h3">Siguranță și producător</h2>${gs}` : '');
+  return `<div class="s24x-tabs" role="tablist" aria-label="Informații produs"><button type="button" role="tab" id="s24x-t-d" aria-controls="s24x-p-d" aria-selected="true" data-tab="d">Descriere</button>${sp ? '<button type="button" role="tab" id="s24x-t-s" aria-controls="s24x-p-s" aria-selected="false" tabindex="-1" data-tab="s">Specificații tehnice</button>' : ''}${gs ? '<button type="button" role="tab" id="s24x-t-g" aria-controls="s24x-p-g" aria-selected="false" tabindex="-1" data-tab="g">Siguranță și producător</button>' : ''}</div>` +
+    `<div class="s24x-pane s24x-desc" role="tabpanel" id="s24x-p-d" aria-labelledby="s24x-t-d" data-pane="d">${ds}</div>` + (sp ? `<div class="s24x-pane" role="tabpanel" id="s24x-p-s" aria-labelledby="s24x-t-s" data-pane="s" hidden>${sp}</div>` : '') + (gs ? `<div class="s24x-pane" role="tabpanel" id="s24x-p-g" aria-labelledby="s24x-t-g" data-pane="g" hidden>${gs}</div>` : '');
 }
 
 function page(x, tpl) {
