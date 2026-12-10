@@ -186,7 +186,7 @@
       <h2 class="s24-pol-s" id="formular-retur">Formular de retur (retragere din contract)</h2>
       <p class="s24-pol-t">Completează formularul de mai jos și apasă „Trimite formularul de retur”. Îl primim imediat, iar tu primești pe e-mail confirmarea, cu data și ora înregistrării. Te contactăm apoi cu instrucțiunile de retur. Poți folosi formularul și pentru anularea unei comenzi care nu a fost încă expediată.</p>
       <form class="s24-rtr" id="s24-rtr-f" novalidate>
-        <div class="s24-rtr-k"><label><input type="radio" name="kind" value="retragere" checked> <span><b>Mă retrag din contract</b><small>am primit produsele și vreau să le returnez</small></span></label>
+        <div class="s24-rtr-k"><label><input type="radio" name="kind" value="retragere" checked> <span><b>Retur comandă</b><small>am primit produsele și vreau să le returnez</small></span></label>
           <label><input type="radio" name="kind" value="anulare"> <span><b>Anulez comanda</b><small>comanda nu a fost încă expediată</small></span></label></div>
         <div class="s24-rtr-g">
           <label>Nume și prenume *<input name="name" autocomplete="name" required maxlength="120"></label>
@@ -248,7 +248,7 @@ function data(){var d={};["name","email","order","phone","items","received","rea
 f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";var d=data();
  if(!d.name||!d.email||!d.order){er.textContent="Completează numele, e-mailul și numărul comenzii.";return}
  if(!/^\S+@\S+\.\S+$/.test(d.email)){er.textContent="Adresa de e-mail nu pare corectă.";return}
- c.innerHTML="<b style=\"font-size:18px;color:#0D1F33\">Verifică și confirmă</b><dl><dt>Declarație</dt><dd>"+(d.kind==="anulare"?"Anulez comanda":"Mă retrag din contract")+"</dd><dt>Comanda</dt><dd>"+esc(d.order)+"</dd><dt>Nume</dt><dd>"+esc(d.name)+"</dd><dt>E-mail</dt><dd>"+esc(d.email)+"</dd>"+(d.items?"<dt>Produse</dt><dd>"+esc(d.items)+"</dd>":"<dt>Produse</dt><dd>toată comanda</dd>")+(d.received?"<dt>Primite la</dt><dd>"+esc(d.received)+"</dd>":"")+"</dl><div class=\"s24-rtr-b2\"><button type=\"button\" class=\"back\">Modifică</button><button type=\"button\" class=\"go\">Confirmă "+(d.kind==="anulare"?"anularea":"retragerea")+"</button></div><div class=\"s24-rtr-e\" role=\"alert\"></div>";
+ c.innerHTML="<b style=\"font-size:18px;color:#0D1F33\">Verifică și confirmă</b><dl><dt>Declarație</dt><dd>"+(d.kind==="anulare"?"Anulez comanda":"Retur comandă")+"</dd><dt>Comanda</dt><dd>"+esc(d.order)+"</dd><dt>Nume</dt><dd>"+esc(d.name)+"</dd><dt>E-mail</dt><dd>"+esc(d.email)+"</dd>"+(d.items?"<dt>Produse</dt><dd>"+esc(d.items)+"</dd>":"<dt>Produse</dt><dd>toată comanda</dd>")+(d.received?"<dt>Primite la</dt><dd>"+esc(d.received)+"</dd>":"")+"</dl><div class=\"s24-rtr-b2\"><button type=\"button\" class=\"back\">Modifică</button><button type=\"button\" class=\"go\">Confirmă "+(d.kind==="anulare"?"anularea":"retragerea")+"</button></div><div class=\"s24-rtr-e\" role=\"alert\"></div>";
  f.hidden=true;c.hidden=false;c.scrollIntoView({behavior:"smooth",block:"center"});
  c.querySelector(".back").onclick=function(){c.hidden=true;f.hidden=false};
  c.querySelector(".go").onclick=function(){var b=this,e2=c.querySelector(".s24-rtr-e");b.disabled=true;b.textContent="Se trimite…";
