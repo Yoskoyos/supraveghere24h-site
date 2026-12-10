@@ -63,7 +63,7 @@
       (specs.length ? '<ul class="s24x-spec">' + specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="s24x-foot">' + (priced(x)
         ? '<div class="s24x-pr">' + (hasDisc(x) ? '<s class="s24x-old">' + lei(x.oldPrice) + ' lei</s>' : '') + '<div class="s24x-price' + (hasDisc(x) ? ' s24x-red' : '') + '">' + lei(x.price) + '<small> lei</small></div>' + (av ? '<span class="s24x-av ' + av[1] + '">' + av[0] + '</span>' : '') + '</div>' +
-          '<button type="button" class="s24x-add" data-add aria-label="Adaugă în coș: ' + esc(x.name) + '">' + I.cart + '<span>Adaugă</span></button>'
+          '<button type="button" class="s24x-add" data-add aria-label="Adaugă în coș: ' + esc(x.name) + '">' + I.cart + '<span>Adaugă în coș</span></button>'
         : '<div class="s24x-pr"><div class="s24x-ask">Preț la cerere</div></div>' +
           '<a href="' + (document.getElementById('contact') ? '#contact' : '/contact.html') + '" class="s24x-add s24x-add-o" data-ofr="' + esc([x.brand, x.model || x.name].filter(Boolean).join(' ')) + '">Cere ofertă</a>') +
       '</div></div></article>';

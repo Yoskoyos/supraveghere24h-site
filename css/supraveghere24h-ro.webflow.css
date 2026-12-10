@@ -2338,7 +2338,9 @@ a.s24-ti:hover { color: #fff; }
 .s24x-spec { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 .s24x-spec li { position: relative; padding-left: 16px; color: #3D4F63; font-size: 13.5px; line-height: 1.4; }
 .s24x-spec li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #F5A100; }
-.s24x-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px dashed #E1E6EC; flex-wrap: wrap; }
+.s24x-foot { margin-top: auto; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 12px; border-top: 1px dashed #E1E6EC; }
+.s24x-foot .s24x-pr { display: flex; flex-direction: column; align-items: flex-start; min-height: 50px; justify-content: flex-end; }
+.s24x-foot .s24x-add { width: 100%; }
 .s24x-price { font: 800 22px/1.1 Manrope, Segoe UI, Arial, sans-serif; color: #0D1F33; letter-spacing: -.3px; white-space: nowrap; }
 .s24x-price small { font-size: 14px; font-weight: 700; color: #52606F; }
 .s24x-price-l { font-size: 32px; }
