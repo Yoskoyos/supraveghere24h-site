@@ -93,12 +93,43 @@ function buy(x) {
     : `<div class="s24x-pm-buy"><div><div class="s24x-ask">Preț la cerere</div></div><a href="#contact" class="s24x-add s24x-add-l" data-ofr="${esc([x.brand, x.model || x.name].filter(Boolean).join(' '))}">Cere ofertă</a></div>`;
 }
 
+/* Informații GPSR (Regulamentul UE 2023/988, art. 19): producător, persoana responsabilă în UE, avertismente.
+   Datele sunt luate din declarațiile de conformitate / paginile oficiale ale producătorilor. */
+const HIK = { m: 'Hangzhou Hikvision Digital Technology Co., Ltd., No. 555 Qianmo Road, Binjiang District, Hangzhou 310052, China', w: 'www.hikvision.com', eu: 'Hikvision Europe B.V., Dirk Storklaan 3, 2132 PX Hoofddorp, Țările de Jos · sales.eu@hikvision.com' };
+const MFR = {
+  Hikvision: HIK, HiLook: HIK,
+  Ezviz: { m: 'Hangzhou Ezviz Software Co., Ltd., Room 302, Unit B, Building 2, 399 Danfeng Road, Binjiang District, Hangzhou 310051, China', w: 'www.ezviz.com', eu: 'EZVIZ Europe B.V., Dirk Storklaan 3, 2132 PX Hoofddorp, Țările de Jos' },
+  Dahua: { m: 'Zhejiang Dahua Vision Technology Co., Ltd., No. 1199 Bin\'an Road, Binjiang District, Hangzhou 310053, China · supportoverseas@dahuatech.com', w: 'www.dahuasecurity.com' },
+  'TP-Link': { m: 'TP-Link Corporation Pte. Ltd., 7 Temasek Boulevard #29-03 Suntec Tower One, Singapore 038987', w: 'www.tp-link.com', eu: 'TP-Link Deutschland GmbH, Niederkasseler Lohweg 175, 40547 Düsseldorf, Germania · info.de@tp-link.com' },
+  'Western Digital': { m: 'Western Digital Technologies, Inc., 5601 Great Oaks Parkway, San Jose, CA 95119, SUA', w: 'www.westerndigital.com', eu: 'Western Digital, BP 80006, 92135 Issy-les-Moulineaux, Franța' },
+  Imou: { m: 'Hangzhou Huacheng Network Technology Co., Ltd., 13th Floor, Building 3, No. 582 Liye Road, Changhe Street, Binjiang District, Hangzhou, China · service.global@imoulife.com', w: 'www.imoulife.com' },
+  Ajax: { m: '„AS Manufacturing” LLC (Ajax Systems), S. Sklyarenka Str. 5, Kyiv 04073, Ucraina', w: 'ajax.systems', eu: 'Ajax Systems Poland Sp. z o.o., ul. Grzybowska 12/14, lok. B-5, 00-132 Varșovia, Polonia' },
+};
+function gpsr(x) {
+  const f = MFR[x.brand], n = `${x.name || ''} ${(x.specs || []).join(' ')}`, mains = x.cat === 'nvr' || x.sub === 'ups' || x.sub === 'sursa' || x.sub === 'alimentator' || x.cat === 'monitor' || x.cat === 'retea' || /230 ?V|alimentator|adaptor/i.test(n);
+  const bat = x.sub === 'ups' || /baterie|acumulator/i.test(n) || (x.cat === 'alarma' && /wireless/i.test(n)), out = x.cat === 'exterior' || /IP6[5-7]|exterior/i.test(n);
+  const W = ['Citește instrucțiunile și avertismentele producătorului din cutie înainte de montaj și de utilizare.',
+    mains ? 'Se alimentează de la rețeaua de 230 V: folosește doar alimentatorul livrat sau unul cu aceleași caracteristici, nu deschide carcasa și nu-l folosi dacă carcasa sau cablul sunt deteriorate.' : 'Montajul și conexiunile se fac cu alimentarea oprită, respectând tensiunea indicată de producător.',
+    bat ? 'Conține baterii sau acumulatori: nu le expune la foc sau la căldură excesivă, nu le scurtcircuita și nu le arunca la gunoiul menajer.' : '',
+    out ? 'Pentru exterior, respectă gradul de protecție (IP) și temperatura de funcționare din specificații și etanșează conexiunile.' : 'Produs pentru interior: ferește-l de apă și umezeală.',
+    x.sub === 'microsd' ? 'Piese mici: nu lăsa produsul la îndemâna copiilor mici.' : '',
+    'Nu-l arunca la gunoiul menajer la sfârșitul utilizării: predă-l la un punct de colectare DEEE sau la noi, la cumpărarea unui produs nou.'].filter(Boolean);
+  return `<dl class="s24p-gp"><dt>Marca</dt><dd>${esc(x.brand || 'nespecificată')}</dd>` +
+    (f ? `<dt>Producător</dt><dd>${esc(f.m)} · ${esc(f.w)}</dd>` : `<dt>Producător</dt><dd>${esc(x.brand || '')}: numele și adresa producătorului sunt pe eticheta produsului și în manual; ți le trimitem imediat la cerere.</dd>`) +
+    (f && f.eu ? `<dt>Persoana responsabilă în UE</dt><dd>${esc(f.eu)}</dd>` : '') +
+    `<dt>Vânzător</dt><dd>Yca Solutions SRL, Str. Aviator Mircea Petre nr. 10, Camera 1, Sector 1, București · contact@supraveghere24h.ro</dd>` +
+    `<dt>Identificare</dt><dd>Cod produs: ${esc(x.model || x.sku || '')}</dd></dl>` +
+    `<h3 class="s24p-h4">Avertismente și informații de siguranță</h3><ul class="s24x-pack">${W.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` +
+    `<p class="s24p-gp-n">Manualul și declarația de conformitate CE ți le trimitem gratuit pe e-mail, la cerere.</p>`;
+}
+
 function info(x) {
   const sp = (x.specs || []).length ? `<ul class="s24x-spec s24x-spec-l">${x.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
   const ds = (x.desc || []).map(p => `<p>${esc(p)}</p>`).join('') + ((x.pack || []).length ? `<h2 class="s24p-h4">Pachetul conține</h2><ul class="s24x-pack">${x.pack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '');
-  if (!ds) return sp ? `<h2 class="s24x-pm-h3">Specificații tehnice</h2>${sp}` : '';
-  return `<div class="s24x-tabs" role="tablist" aria-label="Informații produs"><button type="button" role="tab" id="s24x-t-d" aria-controls="s24x-p-d" aria-selected="true" data-tab="d">Descriere</button>${sp ? '<button type="button" role="tab" id="s24x-t-s" aria-controls="s24x-p-s" aria-selected="false" tabindex="-1" data-tab="s">Specificații tehnice</button>' : ''}</div>` +
-    `<div class="s24x-pane s24x-desc" role="tabpanel" id="s24x-p-d" aria-labelledby="s24x-t-d" data-pane="d">${ds}</div>` + (sp ? `<div class="s24x-pane" role="tabpanel" id="s24x-p-s" aria-labelledby="s24x-t-s" data-pane="s" hidden>${sp}</div>` : '');
+  const gs = gpsr(x);
+  if (!ds) return (sp ? `<h2 class="s24x-pm-h3">Specificații tehnice</h2>${sp}` : '') + `<h2 class="s24x-pm-h3">Siguranță și producător</h2>${gs}`;
+  return `<div class="s24x-tabs" role="tablist" aria-label="Informații produs"><button type="button" role="tab" id="s24x-t-d" aria-controls="s24x-p-d" aria-selected="true" data-tab="d">Descriere</button>${sp ? '<button type="button" role="tab" id="s24x-t-s" aria-controls="s24x-p-s" aria-selected="false" tabindex="-1" data-tab="s">Specificații tehnice</button>' : ''}<button type="button" role="tab" id="s24x-t-g" aria-controls="s24x-p-g" aria-selected="false" tabindex="-1" data-tab="g">Siguranță și producător</button></div>` +
+    `<div class="s24x-pane s24x-desc" role="tabpanel" id="s24x-p-d" aria-labelledby="s24x-t-d" data-pane="d">${ds}</div>` + (sp ? `<div class="s24x-pane" role="tabpanel" id="s24x-p-s" aria-labelledby="s24x-t-s" data-pane="s" hidden>${sp}</div>` : '') + `<div class="s24x-pane" role="tabpanel" id="s24x-p-g" aria-labelledby="s24x-t-g" data-pane="g" hidden>${gs}</div>`;
 }
 
 function page(x, tpl) {

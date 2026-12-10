@@ -2722,3 +2722,5 @@ a.s24x-media { cursor: pointer; }
 .s24g-x:hover { background: rgba(255,255,255,.26); } .s24g-x:focus-visible { outline: 3px solid #F5A100; outline-offset: 2px; }
 .s24g-n { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 700; background: rgba(255,255,255,.12); padding: 5px 12px; border-radius: 99px; }
 @media screen and (max-width: 767px) { .s24g-lb { padding: 64px 10px; } .s24g-lb .s24g-l { left: 6px; } .s24g-lb .s24g-r { right: 6px; } .s24g-ar { width: 38px; height: 38px; } .s24g-main .s24g-l { left: 6px; } .s24g-main .s24g-r { right: 6px; } }
+
+.s24p-gp{display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:8px 18px;margin:0 0 18px;font-size:14.5px;line-height:1.5}.s24p-gp dt{color:#5B6B7C;font-weight:600}.s24p-gp dd{margin:0;color:#0D1F33;word-break:break-word}.s24p-gp-n{font-size:13.5px;color:#5B6B7C;margin-top:10px}@media(max-width:600px){.s24p-gp{grid-template-columns:1fr;gap:2px}.s24p-gp dd{margin-bottom:8px}}
