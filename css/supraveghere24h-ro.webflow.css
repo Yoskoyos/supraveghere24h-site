@@ -2496,6 +2496,23 @@ html.s24x-lock { overflow: hidden; }
 .s24c-opt.on .s24c-dot { border: 6px solid #0D1F33; }
 .s24c-ot { flex: 1; } .s24c-ot b { display: block; color: #0D1F33; font-size: 15px; } .s24c-ot small { display: block; color: #6B7785; font-size: 13px; margin-top: 2px; }
 .s24c-ox { font-weight: 800; color: #0D1F33; white-space: nowrap; }
+.s24c-psub { margin: -6px 0 10px; color: #6B7785; font-size: 13.5px; }
+.s24c-pays { border: 1.5px solid #D2DAE3; border-radius: 14px; overflow: hidden; margin-bottom: 14px; background: #fff; }
+.s24c-pay { display: block; position: relative; cursor: pointer; border-top: 1px solid #E3E8EF; transition: background-color .15s ease; }
+.s24c-pay:first-child { border-top: 0; }
+.s24c-pay input { position: absolute; opacity: 0; pointer-events: none; }
+.s24c-pay:hover { background: #FAFBFC; }
+.s24c-pay.on { background: #F8FAFC; box-shadow: inset 0 0 0 1.5px #0D1F33; border-radius: 14px; border-top-color: transparent; }
+.s24c-pay.on + .s24c-pay { border-top-color: transparent; }
+.s24c-pay:focus-within { outline: 3px solid rgba(245,161,0,.6); outline-offset: -3px; }
+.s24c-ph { display: flex; align-items: center; gap: 12px; padding: 15px 16px; }
+.s24c-ph b { flex: 1; color: #0D1F33; font-size: 15px; }
+.s24c-pay.on .s24c-dot { border: 6px solid #0D1F33; }
+.s24c-pd { display: block; padding: 0 16px 15px 48px; color: #33475B; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.s24c-cards { display: flex; gap: 6px; flex-shrink: 0; }
+.s24c-cards i { display: grid; place-items: center; width: 40px; height: 26px; border-radius: 5px; border: 1px solid #E3E8EF; background: #fff; font-style: normal; }
+.s24c-cv { background: #1A1F71 !important; border-color: #1A1F71 !important; color: #fff; font: italic 900 11.5px/1 Arial, sans-serif; letter-spacing: .3px; }
+@media (max-width: 420px) { .s24c-cmo { display: none !important; } .s24c-pd { padding-left: 16px; } }
 .s24c-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .s24c-side { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 14px; }
 .s24c-sr { display: flex; justify-content: space-between; padding: 7px 0; color: #3D4F63; font-size: 15px; } .s24c-sr b { color: #0D1F33; }

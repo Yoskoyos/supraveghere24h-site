@@ -18,10 +18,11 @@
     var fee = form.pay === 'ramburs' ? SHOP.codFee || 0 : 0;
     return { sub: sub, ship: ship, fee: fee, total: sub + ship + fee, n: lines.reduce(function (t, l) { return t + l.qty; }, 0) };
   }
+  var CARDS = '<span class="s24c-cards" aria-label="Visa, Mastercard, Maestro"><i class="s24c-cv">VISA</i><i class="s24c-cm" title="Mastercard"><svg viewBox="0 0 30 18" width="26" height="16" aria-hidden="true"><circle cx="11" cy="9" r="7" fill="#EB001B"/><circle cx="19" cy="9" r="7" fill="#F79E1B"/><path d="M15 3.3a7 7 0 0 1 0 11.4a7 7 0 0 1 0-11.4z" fill="#FF5F00"/></svg></i><i class="s24c-cm s24c-cmo" title="Maestro"><svg viewBox="0 0 30 18" width="26" height="16" aria-hidden="true"><circle cx="11" cy="9" r="7" fill="#EB001B"/><circle cx="19" cy="9" r="7" fill="#00A2E5"/><path d="M15 3.3a7 7 0 0 1 0 11.4a7 7 0 0 1 0-11.4z" fill="#7375CF"/></svg></i></span>';
   function payOpts() {
     var o = [];
-    if (SHOP.card) o.push(['card', 'Card online', 'Plătești acum, securizat, prin NETOPIA Payments (Visa, Mastercard)']);
-    if (form.delivery === 'curier' && SHOP.cod) o.push(['ramburs', 'Ramburs, la curier', 'Plătești când primești coletul' + (SHOP.codFee ? ' · taxă ' + lei(SHOP.codFee) : '')]);
+    if (SHOP.card) o.push(['card', 'Card online', 'Plătești acum, pe pagina securizată NETOPIA Payments, cu Visa sau Mastercard. Datele cardului nu ajung la noi.', 'card']);
+    if (form.delivery === 'curier' && SHOP.cod) o.push(['ramburs', 'Ramburs la curier', 'Plătești comanda la curier, în momentul în care ți se livrează' + (SHOP.codFee ? ' (taxă ramburs ' + lei(SHOP.codFee) + ')' : '') + '.']);
     if (SHOP.op) o.push(['op', 'Transfer bancar', 'Primești pe e-mail datele de plată; expediem după ce primim banii']);
     return o;
   }
@@ -56,7 +57,8 @@
       '</div>' +
       (form.delivery === 'curier' ? '<div class="s24c-row">' + '<div class="s24c-f"><label for="c-county">Județ</label><select id="c-county" name="county" required autocomplete="address-level1"><option value="">Alege județul</option>' + JUD.map(function (j) { return '<option' + (form.county === j ? ' selected' : '') + '>' + j + '</option>'; }).join('') + '</select></div>' + f('city', 'Localitate / sector', 'text', 1, ' autocomplete="address-level2" maxlength="80"') + '</div>' +
         '<div class="s24c-row s24c-row-a">' + f('address', 'Strada, număr, bloc, scară, apartament', 'text', 1, ' autocomplete="street-address" maxlength="300"') + f('zip', 'Cod poștal', 'text', 0, ' autocomplete="postal-code" inputmode="numeric" maxlength="12"', 's24c-zip') + '</div>' : '') +
-      '<h2 class="s24c-h s24c-h2">Plata</h2><div class="s24c-opts">' + po.map(function (p) { return radio('pay', p[0], p[1], p[2], form.pay === p[0]); }).join('') + '</div>' +
+      '<h2 class="s24c-h s24c-h2">Modalitate de plată</h2><p class="s24c-psub">Toate tranzacțiile sunt securizate și criptate.</p><div class="s24c-pays" role="radiogroup" aria-label="Modalitate de plată">' + po.map(function (p) { var on = form.pay === p[0];
+        return '<label class="s24c-pay' + (on ? ' on' : '') + '"><span class="s24c-ph"><input type="radio" name="pay" value="' + p[0] + '"' + (on ? ' checked' : '') + '><span class="s24c-dot"></span><b>' + p[1] + '</b>' + (p[3] === 'card' ? CARDS : '') + '</span>' + (on ? '<span class="s24c-pd">' + p[2] + '</span>' : '') + '</label>'; }).join('') + '</div>' +
       '<div class="s24c-f"><label for="c-notes">Observații <i>(opțional)</i></label><textarea id="c-notes" name="notes" rows="3" maxlength="1500" placeholder="ex. interval orar pentru livrare, dacă vrei și montaj, alte detalii">' + esc(form.notes || '') + '</textarea></div>' +
       '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="s24c-hp">' +
       '</form></div>' +
