@@ -2525,6 +2525,9 @@ html.s24x-lock { overflow: hidden; }
 .s24c-terms { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #3D4F63; cursor: pointer; margin-bottom: 12px; }
 .s24c-terms input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; accent-color: #F5A100; }
 .s24c-terms a { color: #1B7AB3; font-weight: 600; }
+.s24c-legal { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 2px 0 14px; font-size: 14px; }
+.s24c-legal a { color: #3D4F63; text-decoration: underline; text-underline-offset: 3px; }
+.s24c-legal a:hover { color: #0D1F33; }
 .s24c-err { background: #FEF3F2; color: #B42318; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
 .s24c-err[hidden] { display: none; }
 .s24c-send { width: 100%; }

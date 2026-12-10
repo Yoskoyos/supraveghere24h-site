@@ -68,7 +68,7 @@
       (t.fee ? '<div class="s24c-sr"><span>Taxă ramburs</span><b>' + lei(t.fee) + '</b></div>' : '') +
       (form.delivery === 'curier' && SHOP.freeOver && t.sub < SHOP.freeOver ? '<div class="s24x-ship">Mai adaugă <b>' + lei(SHOP.freeOver - t.sub) + '</b> pentru transport gratuit<i style="--p:' + Math.round(t.sub / SHOP.freeOver * 100) + '%"></i></div>' : '') +
       '<div class="s24c-tot"><span>Total de plată</span><b>' + lei(t.total) + '</b></div><p class="s24c-vat">Prețuri finale. Firma nu este plătitoare de TVA.</p>' +
-      '<label class="s24c-terms"><input type="checkbox" name="terms" form="s24c-form"' + (form.terms ? ' checked' : '') + '><span>Am citit și accept <a href="termeni-si-conditii.html#vanzare" target="_blank">Termenii și condițiile de vânzare</a> și <a href="livrare-si-retur.html" target="_blank">condițiile de livrare și retur</a>. Datele mele sunt folosite pentru comandă conform <a href="politica-de-confidentialitate.html" target="_blank">politicii de confidențialitate</a>.</span></label>' +
+      '<div class="s24c-legal"><a href="termeni-si-conditii.html" target="_blank">Termene și politici</a><a href="politica-cookie-uri.html" target="_blank">Module cookie</a></div>' +
       '<div class="s24c-err" role="alert" hidden></div>' +
       '<button type="submit" form="s24c-form" class="s24x-add s24x-add-l s24c-send">Trimite comanda · ' + lei(t.total) + '</button>' +
       '<p class="s24c-after">' + (form.pay === 'card' ? 'După ce trimiți comanda, ești dus pe pagina securizată NETOPIA ca să plătești cu cardul.' : 'Te sunăm să confirmăm comanda înainte de expediere. Nu plătești nimic acum.') + '</p>' +
@@ -101,7 +101,6 @@
     if (val('phone').replace(/\D/g, '').length < 9) return err('Numărul de telefon nu pare complet.', root.querySelector('[name="phone"]'));
     if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(val('email'))) return err('Adresa de e-mail nu pare corectă.', root.querySelector('[name="email"]'));
     if (!form.pay) return err('Alege metoda de plată.');
-    if (!root.querySelector('[name="terms"]').checked) return err('Bifează acceptarea termenilor ca să trimiți comanda.', root.querySelector('[name="terms"]'));
     var body = { items: lines.map(function (l) { return { id: l.x.id, qty: l.qty, price: l.x.price }; }), delivery: form.delivery, pay: form.pay, terms: true, website: val('website'),
       c: { type: form.type, name: form.name, phone: form.phone, email: form.email, company: form.type === 'pj' ? form.company : '', cui: form.type === 'pj' ? form.cui : '', regcom: form.type === 'pj' ? form.regcom : '',
         county: form.delivery === 'curier' ? form.county : '', city: form.delivery === 'curier' ? form.city : '', address: form.delivery === 'curier' ? form.address : '', zip: form.delivery === 'curier' ? form.zip : '', notes: form.notes } };
