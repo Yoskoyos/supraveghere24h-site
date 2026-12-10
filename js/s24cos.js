@@ -47,10 +47,10 @@
         '<div class="s24c-lr"><b>' + lei(x.price * l.qty) + '</b><button type="button" data-rm>Șterge</button></div></div>'; }).join('') +
       '<a class="s24c-more" href="echipamente.html">← Adaugă și alte produse</a></section>' +
       '<form class="s24c-card" id="s24c-form" novalidate><h2 class="s24c-h">Date de facturare</h2>' +
-      '<div class="s24c-seg" role="radiogroup" aria-label="Tip client"><label class="' + (form.type === 'pf' ? 'on' : '') + '"><input type="radio" name="type" value="pf"' + (form.type === 'pf' ? ' checked' : '') + '>Persoană fizică</label><label class="' + (form.type === 'pj' ? 'on' : '') + '"><input type="radio" name="type" value="pj"' + (form.type === 'pj' ? ' checked' : '') + '>Firmă / asociație</label></div>' +
+      '<div class="s24c-seg" role="radiogroup" aria-label="Tip client"><label class="' + (form.type === 'pf' ? 'on' : '') + '"><input type="radio" name="type" value="pf"' + (form.type === 'pf' ? ' checked' : '') + '>Persoană fizică</label><label class="' + (form.type === 'pj' ? 'on' : '') + '"><input type="radio" name="type" value="pj"' + (form.type === 'pj' ? ' checked' : '') + '>Persoană juridică</label></div>' +
       '<div class="s24c-row">' + f('name', 'Nume și prenume', 'text', 1, ' autocomplete="name" maxlength="120"') + f('phone', 'Telefon', 'tel', 1, ' autocomplete="tel" inputmode="tel" maxlength="40"') + '</div>' +
       f('email', 'E-mail (aici primești confirmarea comenzii)', 'email', 1, ' autocomplete="email" maxlength="160"') +
-      (form.type === 'pj' ? '<div class="s24c-row">' + f('company', 'Denumirea firmei / asociației', 'text', 1, ' autocomplete="organization" maxlength="160"') + f('cui', 'CUI / CIF', 'text', 1, ' maxlength="30"') + '</div>' + f('regcom', 'Nr. Reg. Comerțului', 'text', 0, ' maxlength="40"') : '') +
+      (form.type === 'pj' ? '<div class="s24c-row">' + f('company', 'Denumirea persoanei juridice', 'text', 1, ' autocomplete="organization" maxlength="160"') + f('cui', 'CUI / CIF', 'text', 1, ' maxlength="30"') + '</div>' + f('regcom', 'Nr. Reg. Comerțului', 'text', 0, ' maxlength="40"') : '') +
       '<h2 class="s24c-h s24c-h2">Livrare</h2><div class="s24c-opts">' +
       radio('delivery', 'curier', 'Livrare prin curier', 'La adresa ta, în 1–3 zile lucrătoare după expediere', form.delivery === 'curier', t.ship || form.delivery !== 'curier' ? (SHOP.freeOver && t.sub >= SHOP.freeOver ? 'gratuit' : lei(SHOP.ship)) : 'gratuit') +
       '</div>' +
@@ -69,7 +69,7 @@
       '<label class="s24c-terms"><input type="checkbox" name="terms" form="s24c-form"' + (form.terms ? ' checked' : '') + '><span>Am citit și accept <a href="termeni-si-conditii.html#vanzare" target="_blank">Termenii și condițiile de vânzare</a> și <a href="livrare-si-retur.html" target="_blank">condițiile de livrare și retur</a>. Datele mele sunt folosite pentru comandă conform <a href="politica-de-confidentialitate.html" target="_blank">politicii de confidențialitate</a>.</span></label>' +
       '<div class="s24c-err" role="alert" hidden></div>' +
       '<button type="submit" form="s24c-form" class="s24x-add s24x-add-l s24c-send">Trimite comanda · ' + lei(t.total) + '</button>' +
-      '<p class="s24c-after">Te sunăm să confirmăm comanda înainte de expediere. Nu plătești nimic acum.</p>' +
+      '<p class="s24c-after">' + (form.pay === 'card' ? 'După ce trimiți comanda, ești dus pe pagina securizată NETOPIA ca să plătești cu cardul.' : 'Te sunăm să confirmăm comanda înainte de expediere. Nu plătești nimic acum.') + '</p>' +
       (SHOP.note ? '<p class="s24c-note">' + esc(SHOP.note) + '</p>' : '') + '</div>' +
       '<ul class="s24c-trust" role="list"><li>Produse originale, garanție 2 ani</li><li>Factură fiscală pentru fiecare comandă</li><li>Retur în 14 zile pentru persoane fizice</li><li>Întrebări? <a href="tel:+40763354355">0763 354 355</a></li></ul></aside></div>';
   }
