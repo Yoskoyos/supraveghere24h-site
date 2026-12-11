@@ -17,7 +17,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const lei = n => (Math.round(n * 100) / 100).toLocaleString('ro-RO');
 const slugify = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 const SLUG = {}; { const used = {}; for (const x of items) { const b = slugify([x.brand, x.model || x.name].filter(Boolean).join(' ')) || x.id; let k = b; if (used[k]) k = b + '-' + String(x.id).slice(-4); used[k] = 1; SLUG[x.id] = k; } }
-const SUBN = { bullet: 'Cameră bullet', dome: 'Cameră dome / turret', ptz: 'Cameră rotativă', wifi: 'Cameră Wi-Fi', kit: 'Kit supraveghere', hdd: 'Hard disk', microsd: 'Card microSD', switch: 'Switch PoE', router: 'Router', sursa: 'Sursă de alimentare', alimentator: 'Alimentator', ups: 'UPS', doza: 'Doză de joncțiune', rack: 'Rack', cablu: 'Cablu', accesorii: 'Accesorii de montaj', alarmkit: 'Kit alarmă', alarmacc: 'Accesoriu alarmă', vikit: 'Kit videointerfon', viacc: 'Accesoriu videointerfon' };
+const SUBN = { bullet: 'Cameră bullet', dome: 'Cameră dome / turret', ptz: 'Cameră rotativă', wifi: 'Cameră Wi-Fi', kit: 'Kit supraveghere', hdd: 'Hard disk', microsd: 'Card microSD', switch: 'Switch PoE', router: 'Router', sursa: 'Sursă de alimentare', alimentator: 'Alimentator', ups: 'UPS', doza: 'Doză de joncțiune', rack: 'Rack', cablu: 'Cablu', accesorii: 'Accesorii de montaj', alarmkit: 'Kit alarmă', alarmacc: 'Accesoriu alarmă', vikit: 'Kit videointerfon', viacc: 'Accesoriu videointerfon', acces: 'Control acces' };
 const CAT = { exterior: 'Cameră exterior', interior: 'Cameră interior', lift: 'Cameră lift', nvr: 'Înregistrator (NVR)', hdd: 'Stocare', retea: 'Rețea', alimentare: 'Alimentare', rack: 'Montaj și accesorii', monitor: 'Monitor', alarma: 'Alarmă', interfon: 'Videointerfon', altele: 'Accesorii' };
 const isCam = x => ['exterior', 'interior', 'lift'].includes(x.cat);
 const catName = x => SUBN[x.sub] ? SUBN[x.sub] + (isCam(x) && x.sub !== 'kit' ? ' · ' + x.cat : '') : (CAT[x.cat] || '');
@@ -62,6 +62,7 @@ function compat(x, others) {
   else if (x.sub === 'router') { add(wifiCam, 3); add(ipNvr, 1); }
   else if (x.cat === 'alarma') { const wl = /wireless/i.test(N(x)), b = y => y.cat === 'alarma' && y.brand === x.brand && !(wl && /cu fir|cablat/i.test(N(y))), cen = y => /central|hub|kit/i.test(N(y));
     if (x.sub === 'alarmkit' || cen(x)) add(y => b(y) && y.sub === 'alarmacc' && !cen(y), 8); else { add(y => b(y) && (y.sub === 'alarmkit' || cen(y)), 2); add(y => b(y) && y.sub === 'alarmacc' && !cen(y), 6); } }
+  else if (x.cat === 'interfon' && x.sub === 'acces') { add(y => y.cat === 'interfon' && y.sub === 'acces' && fam(y.brand) === fam(x.brand), 3); add(y => y.cat === 'interfon' && y.sub === 'acces', 6); }
   else if (x.cat === 'interfon') { const b = y => y.cat === 'interfon' && fam(y.brand) === fam(x.brand); if (x.sub === 'vikit') add(y => b(y) && y.sub === 'viacc', 6); else { add(y => b(y) && y.sub === 'vikit', 3); add(y => b(y) && y.sub === 'viacc', 3); } add(sd, 1); }
   else if (x.cat === 'rack') { add(y => y.cat === 'rack' && y.sub !== x.sub, 4); add(poeSw, 2); }
   return out.slice(0, 8);
