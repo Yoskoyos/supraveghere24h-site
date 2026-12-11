@@ -14,7 +14,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mvz9sqb4eca31236/photo?v=mxau91az695b4a0b</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mvz9sqb4eca31236/photo?v=mxau91ck07fcb6ff</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mvz9sqb4eca31236/photo?v=mxau91eyf6bfba9b</g:additional_image_link>
-      <g:availability>backorder</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>204.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>HiLook</g:brand>
@@ -35,6 +35,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mvza1spjcf39f159/photo?v=mxau91n670071105</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>288.00 RON</g:price>
+      <g:sale_price>242.00 RON</g:sale_price>
       <g:condition>new</g:condition>
       <g:brand>Hikvision</g:brand>
       <g:mpn>DS-2CD1041G0-I</g:mpn>
@@ -2123,7 +2124,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxatlnr36275c8a2/photo?v=mxau9q9n8534dde6</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxatlnr36275c8a2/photo?v=mxau9qbg69595338</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>579.00 RON</g:price>
+      <g:price>590.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Hikvision</g:brand>
       <g:mpn>DS-2CFS04/4G</g:mpn>
@@ -5853,7 +5854,7 @@
       <g:link>https://supraveghere24h.ro/produs/hikvision-ds-3e1518p-eiv2</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhpr6mk026caf99/photo?v=mxhpr6uz11d27bb4</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhpr6mk026caf99/photo?v=mxhpr6x21100eb67</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>1439.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Hikvision</g:brand>
@@ -6160,6 +6161,524 @@
       <g:mpn>SG108C</g:mpn>
       <g:google_product_category>342</g:google_product_category>
       <g:product_type>Supraveghere video &gt; Switch PoE</g:product_type>
+    </item>
+    <item>
+      <g:id>PTZ-N2C200C-DE(F1)</g:id>
+      <g:title>Cameră IP rotativă HiLook 2 MP, IR 30 m, audio bidirecțional</g:title>
+      <g:description>Cameră IP HiLook de 2 MP care se rotește din aplicație, ca să urmărești toată curtea sau parcarea cu un singur aparat. Noaptea vede cu infraroșu până la 30 m. Are microfon și difuzor, deci poți vorbi cu cine e în fața camerei, și slot pentru card microSD. Se alimentează prin cablul de rețea (PoE) și rezistă la exterior (IP66). Rezolutie: 2MP Iluminare IR: 30m Functie PT Detectare miscare Notificari in aplicatia mobila Microfon si difuzor Slot microSD pana la 256GB Indice de protectie: IP66 HiLook face parte din familia Hikvision</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-ptz-n2c200c-de-f1</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m636c5275819/photo?v=mxj7m7hpb144ba8e</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m636c5275819/photo?v=mxj7m7kvcbb0db7f</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m636c5275819/photo?v=mxj7m7no0e33ee27</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m636c5275819/photo?v=mxj7m7pz7ab933e5</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>560.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>PTZ-N2C200C-DE(F1)</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră rotativă · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>IPC-HFW2441DG-4G-SP-B-0360B</g:id>
+      <g:title>Cameră 4G Dahua 4 MP cu panou solar și baterie</g:title>
+      <g:description>Cameră Dahua de 4 MP care merge fără curent și fără internet prin cablu: se încarcă de la panoul solar și transmite prin cartelă 4G. Potrivită pentru terenuri, șantiere sau case de vacanță. Are iluminare duală (infraroșu și lumină albă), microfon și difuzor, alarmă cu lumină și sunet la detecție și slot pentru card microSD. Rezistă la exterior (IP67). Rezolutie: 4MP CMOS 1/3&quot; Lentila: 3.6mm Iluminare duala IR si LED Slot microSD Alarma: lumina/sunet la detectie. Compatibila cu DVR seria XVR...-I3 Baterie: 64Wh Indice de protectie: IP67 H.265: compresie avansata. AOV Mode</g:description>
+      <g:link>https://supraveghere24h.ro/produs/dahua-ipc-hfw2441dg-4g-sp-b-0360b</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m7q1498c91fc/photo?v=mxj7m7ti58ae15f3</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m7q1498c91fc/photo?v=mxj7m7xb878e9752</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m7q1498c91fc/photo?v=mxj7m7zr821a176c</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1439.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Dahua</g:brand>
+      <g:mpn>IPC-HFW2441DG-4G-SP-B-0360B</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră bullet · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>PTZ-N2204I-DE3</g:id>
+      <g:title>Cameră IP PTZ HiLook 2 MP, zoom optic 4x, IR 20 m</g:title>
+      <g:description>Cameră IP HiLook de 2 MP care se rotește și face zoom optic 4x, ca să vezi de aproape un detaliu aflat mai departe. Noaptea vede cu infraroșu până la 20 m. Are microfon, slot pentru card microSD și se alimentează prin cablul de rețea (PoE). Carcasa e rezistentă la exterior (IP66) și la lovituri (IK10). Rezolutie: 2MP Lentila varifocala: 2.8-12mm Iluminare IR: 20m Zoom optic 4x Zoom digital 16x Control PTZ Functii inteligente Notificari aplicatie Microfon incorporat Slot microSD Alimentare clasica sau PoE Indice de protectie: IP66 Protectie antivandal: IK10</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-ptz-n2204i-de3</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m7zs0c5821d9/photo?v=mxj7m8keeab95fab</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m7zs0c5821d9/photo?v=mxj7m8mmcf5b26a7</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>678.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>PTZ-N2204I-DE3</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră rotativă · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>ZTH1210B</g:id>
+      <g:title>Sursă de alimentare 12 V, 8,5 A</g:title>
+      <g:description>Sursă de 12 V și 8,5 A pentru alimentarea mai multor camere dintr-un singur punct. Funcționează la 110–220 V și are protecții la suprasarcină și scurtcircuit. Tensiune intrare: 110-220VAC Tensiune iesire: 12-14VDC Curent de iesire: 8.5A Protectii multiple</g:description>
+      <g:link>https://supraveghere24h.ro/produs/generic-zth1210b</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8mo891d265f/photo?v=mxj7m8ot57941fbe</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8mo891d265f/photo?v=mxj7m8sn8b43207d</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>141.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Generic</g:brand>
+      <g:mpn>ZTH1210B</g:mpn>
+      <g:google_product_category>2145</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Sursă de alimentare</g:product_type>
+    </item>
+    <item>
+      <g:id>FSP008</g:id>
+      <g:title>Panou solar Imou 8 W pentru camere wireless</g:title>
+      <g:description>Panou solar Imou de 8 W, pentru camerele Imou pe baterie, ca să nu mai fie nevoie să le reîncarci. Se conectează prin USB-C și are cablu de 4 m inclus. Funcționează între -20 °C și +60 °C. Putere: 8W Celule monocristaline Tensiune lucru: 5.4V Curent: 1.5A Putere maxima: 8W Conectare USB-C Cablu inclus 4 m Functionare: -20°C pana la +60°C</g:description>
+      <g:link>https://supraveghere24h.ro/produs/imou-fsp008</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8tha9e5e17d/photo?v=mxj7m8vc742e28bf</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>186.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Imou</g:brand>
+      <g:mpn>FSP008</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesorii de montaj</g:product_type>
+    </item>
+    <item>
+      <g:id>CPE220</g:id>
+      <g:title>Punct de acces wireless exterior TP-Link, până la 13 km</g:title>
+      <g:description>Echipament wireless de exterior TP-Link pentru a duce internetul sau imaginea camerelor între două clădiri, fără cablu, pe distanțe de până la 13 km. Lucrează pe 2,4 GHz, cu viteze de până la 300 Mbps. Se folosește în pereche, câte unul la fiecare capăt. Utilizeaza frecventa de 2.4 GHz Viteza de pana la 300 Mbps Distanta maxima 13 kilometri Poate fi utilizat pentru supraveghere Poate fi utilizat in sahturi de lift 24 de luni garantie</g:description>
+      <g:link>https://supraveghere24h.ro/produs/tp-link-cpe220</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8x371f5c800/photo?v=mxj7m8z358e98788</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8x371f5c800/photo?v=mxj7m92z8bdb6832</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8x371f5c800/photo?v=mxj7m94yfb13e130</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8x371f5c800/photo?v=mxj7m9854aca7167</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m8x371f5c800/photo?v=mxj7m9a738a2bfc1</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>296.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>TP-Link</g:brand>
+      <g:mpn>CPE220</g:mpn>
+      <g:google_product_category>342</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Router</g:product_type>
+    </item>
+    <item>
+      <g:id>DS-PDP18-EG2(B)-BK</g:id>
+      <g:title>Detector de mișcare cablat Hikvision, 18 m, negru</g:title>
+      <g:description>Detector de mișcare cu fir Hikvision, pentru centralele de alarmă cablate, în carcasă neagră. Acoperă până la 18 m și ignoră animalele de până la 15 kg. Se montează pe perete sau pe tavan. Raza detectie: pana la 18 metri Unghi detectie: 85.9 grade Imunitate animale pana la 15 kg Sensibilitate automata adaptiva Protectie creep-zone Indicator LED albastru alarma Montaj perete sau tavan flexibil Carcasa rezistenta: PC + ABS</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hikvision-ds-pdp18-eg2-b-bk</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m9a98347ff52/photo?v=mxj7m9ox6ba7edbc</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>75.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hikvision</g:brand>
+      <g:mpn>DS-PDP18-EG2(B)-BK</g:mpn>
+      <g:google_product_category>2226</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu alarmă</g:product_type>
+    </item>
+    <item>
+      <g:id>VI-H150</g:id>
+      <g:title>Monitor videointerfon HiLook 7 inch</g:title>
+      <g:description>Monitor de interior HiLook cu ecran de 7 inch, pentru videointerfoanele pe 4 fire. Are butoane fizice, microfon și difuzor și se alimentează la 12 V. Post de interior cu 4 fire Ecran TFT de 7 inch, cu butoane fizice Alimentare 12V</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-vi-h150</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m9qp48d61806/photo?v=mxj7ma17d2369b8f</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m9qp48d61806/photo?v=mxj7ma6fe0b565b9</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7m9qp48d61806/photo?v=mxj7ma8i90a88d1b</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>278.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>VI-H150</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu videointerfon</g:product_type>
+    </item>
+    <item>
+      <g:id>DS-2XS2T41G1-ID/4G/C05S07(4mm)</g:id>
+      <g:title>Cameră 4G Hikvision 2K cu panou solar, PIR și radar</g:title>
+      <g:description>Cameră Hikvision de 2K care merge fără curent și fără internet prin cablu: se încarcă de la panoul solar și transmite prin cartelă 4G. Folosește senzor PIR și radar, ca să pornească doar la oameni și mașini. Noaptea vede cu infraroșu până la 30 m, are microfon și difuzor și înregistrează pe card microSD. Rezistă la exterior (IP67). Camera cu panou solar 6.5 W Cartela micro SIM 4G LTE Baterie 51.46Wh Senzor PIR + Radar Rezolutie video 2K Lentila 4 mm (79°) Iluminare suplimentara IR 30m Microfon si difuzor Stocare pe card microSD Aplicatie mobile Indice protectie IP67</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hikvision-ds-2xs2t41g1-id-4g-c05s07</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7ma8k43306a35/photo?v=mxj7maic0f0689e1</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7ma8k43306a35/photo?v=mxj7mamn3d9b0317</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7ma8k43306a35/photo?v=mxj7maoe6266795c</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7ma8k43306a35/photo?v=mxj7maqc1ab603d9</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7ma8k43306a35/photo?v=mxj7mascc279d4a1</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7ma8k43306a35/photo?v=mxj7mav0ea9906e6</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1101.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hikvision</g:brand>
+      <g:mpn>DS-2XS2T41G1-ID/4G/C05S07</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră bullet · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>VTO4202F-MB2</g:id>
+      <g:title>Modul videointerfon Dahua cu 2 butoane de apel</g:title>
+      <g:description>Modul cu 2 butoane de apel pentru videointerfonul modular Dahua, pentru case cu două familii. Se montează în rama sistemului modular Dahua, alături de modulul cu cameră.</g:description>
+      <g:link>https://supraveghere24h.ro/produs/dahua-vto4202f-mb2</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mav16c1f97f3/photo?v=mxj7max66affa25b</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>134.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Dahua</g:brand>
+      <g:mpn>VTO4202F-MB2</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu videointerfon</g:product_type>
+    </item>
+    <item>
+      <g:id>Tapo C400 KIT</g:id>
+      <g:title>Cameră Wi-Fi Tapo 2 MP cu panou solar</g:title>
+      <g:description>Cameră Wi-Fi Tapo de 2 MP pe baterie, cu panou solar inclus, deci nu trebuie trasă priză până la ea. Noaptea poate filma color, detectează persoanele, are microfon, difuzor și sirenă. Înregistrează pe card microSD și rezistă la exterior (IP65). Rezolutie: 1080p Full HD Viziune color pe timp de noapte Detectie persoane Audio bidirectional integrat Alarma audio si vizuala Aplicatie mobila Compatibila cu: Google Home, Alexa Stocare microSD pana la 512GB Protectie: IP65 Baterie 5200 mAh + panou solar Conexiune: Wi-Fi 2.4 GHz</g:description>
+      <g:link>https://supraveghere24h.ro/produs/tp-link-tapo-c400-kit</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7may9ffa982b0/photo?v=mxj7mb15640771c0</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>232.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>TP-Link</g:brand>
+      <g:mpn>Tapo C400 KIT</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră Wi-Fi · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>DS-7608NXI-K2(D)</g:id>
+      <g:title>NVR Hikvision 8 canale 4K AcuSense, 2 HDD</g:title>
+      <g:description>Înregistrator Hikvision pentru până la 8 camere IP, cu rezoluție de până la 12 MP. Are funcții AcuSense, ca să trimită alerte doar pentru oameni și mașini, două locuri de hard disk (până la 16 TB fiecare) și ieșiri HDMI 4K și VGA. Canale: 8 IP Rezolutie: Pana la 12 MP HDD: 2x SATA, max 16 TB Video: H.265+/H.264+ Detectie: Faciala, perimetrala Iesiri: HDMI 4K, VGA Retea: RJ-45, 1000 Mbps Audio: RCA in/out Notificari in aplicatia mobila</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hikvision-ds-7608nxi-k2-d</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mb31bd37dba4/photo?v=mxj7mbn5965c9819</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mb31bd37dba4/photo?v=mxj7mbqpc9673d85</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mb31bd37dba4/photo?v=mxj7mbsz61abe6be</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mb31bd37dba4/photo?v=mxj7mbuv472e4e36</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mb31bd37dba4/photo?v=mxj7mbxcefc86238</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>935.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hikvision</g:brand>
+      <g:mpn>DS-7608NXI-K2(D)</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Înregistrator (NVR)</g:product_type>
+    </item>
+    <item>
+      <g:id>DS-1602ZJ-CORNER</g:id>
+      <g:title>Suport de colț Hikvision pentru camere</g:title>
+      <g:description>Suport Hikvision pentru montarea camerelor pe colțul clădirii, cu braț de 312 mm. Potrivit pentru camerele dome și speed dome Hikvision.</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hikvision-ds-1602zj-corner</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mbxdb349153a/photo?v=mxj7mcli18740aec</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mbxdb349153a/photo?v=mxj7mcoo32eb5c7f</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mbxdb349153a/photo?v=mxj7mcqe08838b63</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mbxdb349153a/photo?v=mxj7mcsp2b505833</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mbxdb349153a/photo?v=mxj7mcvnc1f2be4d</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mbxdb349153a/photo?v=mxj7mcy4243f9723</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>122.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hikvision</g:brand>
+      <g:mpn>DS-1602ZJ-CORNER</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesorii de montaj</g:product_type>
+    </item>
+    <item>
+      <g:id>ALARM-A201P-16WE</g:id>
+      <g:title>Centrală alarmă wireless HiLook 16 zone, Wi-Fi și Ethernet</g:title>
+      <g:description>Centrală de alarmă wireless HiLook pentru până la 16 zone, controlată din aplicație. Se conectează prin Wi-Fi sau cablu de rețea, comunică criptat (AES-128) cu senzorii, pe o rază de până la 2000 m, și are protecție anti-sabotaj. 16 zone wireless WiFi, Ethernet, 4G Raza radio pana la 2000 m Autonomie pana la 12 ore Criptare AES-128 4 arii independente Tamper anti-sabotaj Control din aplicatie</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-alarm-a201p-16we</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mcy689f4a2e3/photo?v=mxj7md6l75d377cd</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mcy689f4a2e3/photo?v=mxj7mdbyee39dc54</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>276.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>ALARM-A201P-16WE</g:mpn>
+      <g:google_product_category>2226</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu alarmă</g:product_type>
+    </item>
+    <item>
+      <g:id>PTZ-N4215-DE3 C</g:id>
+      <g:title>Cameră speed dome IP HiLook 2 MP, zoom optic 15x</g:title>
+      <g:description>Cameră speed dome HiLook de 2 MP cu zoom optic 15x și rotire 360°, pentru parcări, curți mari și zone de urmărit de la distanță. Poate memora până la 300 de poziții, detectează intruziunea și trecerea liniei și înregistrează pe card microSD. Se alimentează prin PoE+ sau 12 V (alimentatorul nu e inclus). Rezolutie Full HD 2 MP Zoom optic puternic 15x Lentila motorizata 5-75 mm Rotire panoramica 360 grade WDR real de 120 dB Compresie video H.265+ Slot microSD pana la 256 GB Detectie intruziune si linie Pana la 300 pozitii presetate Alimentare 12 VDC sau PoE+ Alimentatorul nu este inclus</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-ptz-n4215-de3-c</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mdc01b561777/photo?v=mxj7mdl4dbb51633</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>593.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>PTZ-N4215-DE3 C</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră rotativă · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>SAF-BM5MP40F36ST-A-ALARM</g:id>
+      <g:title>Cameră analogică Safer 5 MP, iluminare duală 40 m, alarmă</g:title>
+      <g:description>Cameră analogică (HDCVI) Safer de 5 MP, pentru sistemele cu DVR. Noaptea vede cu infraroșu sau lumină albă până la 40 m, are microfon și alarmă cu lumină și sunet ca să sperie intrușii. Rezistă la exterior (IP67). Tehnologie HDCVI Alarma acustica si optica Rezolutie video 5MP Lentila 3.6 mm (189°) Iluminare duala LED+IR 40m Functii ajustare imagine Indice protectie IP67 Garantie 60 de luni!</g:description>
+      <g:link>https://supraveghere24h.ro/produs/safer-saf-bm5mp40f36st-a-alarm</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mdmt5e05b8e9/photo?v=mxj7mdoq41029c89</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mdmt5e05b8e9/photo?v=mxj7mdsv50450232</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mdmt5e05b8e9/photo?v=mxj7mdvl0180bdc5</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>306.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Safer</g:brand>
+      <g:mpn>SAF-BM5MP40F36ST-A-ALARM</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră bullet · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>CS4218-16ET-240</g:id>
+      <g:title>Switch PoE Dahua 16 porturi, cu management</g:title>
+      <g:description>Switch PoE Dahua cu 16 porturi care alimentează camerele prin cablul de rețea, până la 250 m distanță. Are 2 porturi Gigabit și 2 SFP pentru legătura cu NVR-ul sau rețeaua, putere totală de 265 W și repornește automat camerele care nu mai răspund. Switch PoE 16x porturi 100 Mbps port 17-18 (RJ-45 1000 Mbps) port 17-18 (SFP 1000 Mbps) Putere maxima 265W Raza de actiune PoE pana la 250m Functie PoE Watchdog</g:description>
+      <g:link>https://supraveghere24h.ro/produs/dahua-cs4218-16et-240</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mdvnd9713681/photo?v=mxj7mdxz178214d7</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mdvnd9713681/photo?v=mxj7me1h85031f06</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mdvnd9713681/photo?v=mxj7me3k1066e295</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>990.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Dahua</g:brand>
+      <g:mpn>CS4218-16ET-240</g:mpn>
+      <g:google_product_category>342</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Switch PoE</g:product_type>
+    </item>
+    <item>
+      <g:id>CS-T4C</g:id>
+      <g:title>Senzor de fum Wi-Fi EZVIZ</g:title>
+      <g:description>Senzor de fum EZVIZ care sună tare (85 dB) și îți trimite alertă pe telefon. Detectează fumul din orice direcție și bateria ține până la 3 ani. Funcționează împreună cu camerele EZVIZ. Pana la 3 ani: durata de viata baterie Camp de detectie de 360° Algoritm unic de detectare a fumului Alarma sonora si luminoasa: 85dB</g:description>
+      <g:link>https://supraveghere24h.ro/produs/ezviz-cs-t4c</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7me3l46cc3e84/photo?v=mxj7me5319fefd39</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>248.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Ezviz</g:brand>
+      <g:mpn>CS-T4C</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră Wi-Fi · interior</g:product_type>
+    </item>
+    <item>
+      <g:id>TL-SG1016DE</g:id>
+      <g:title>Switch TP-Link 16 porturi Gigabit, cu management web</g:title>
+      <g:description>Switch TP-Link cu 16 porturi Gigabit, pentru rețele cu multe camere sau calculatoare. Se configurează din browser și consumă puțin curent. Nu are PoE. Switch 16 porturi Gigabit Monitorizare retea Consum redus de energie Interfata de management web Model: TP-LINK TL-SG1016DE</g:description>
+      <g:link>https://supraveghere24h.ro/produs/tp-link-tl-sg1016de</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7me6t3146778c/photo?v=mxj7me92c74bb44d</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7me6t3146778c/photo?v=mxj7med0f28b0997</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7me6t3146778c/photo?v=mxj7meeu0b050ba9</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>438.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>TP-Link</g:brand>
+      <g:mpn>TL-SG1016DE</g:mpn>
+      <g:google_product_category>342</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Switch PoE</g:product_type>
+    </item>
+    <item>
+      <g:id>IPC-B160HA-LU(4MM)</g:id>
+      <g:title>Cameră IP bullet HiLook 6 MP, lentilă 4 mm, iluminare duală 30 m</g:title>
+      <g:description>Cameră IP HiLook de 6 MP cu lentilă de 4 mm, pentru porți și alei unde vrei imaginea mai de aproape. Noaptea filmează cu infraroșu sau color, până la 30 m, recunoaște oamenii și mașinile și are microfon. Se alimentează prin cablul de rețea (PoE) și rezistă la exterior (IP67). Rezolutie de 6 MP, 3200 × 1800p Lentila fixa 4mm Iluminare IR+ lumina alba 30m Detectie persoane si vehicule Microfon incorporat True WDR 120 dB Compresie H.265+ Carcasa rezistenta IP67 Aplicatie mobila</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-ipc-b160ha-lu-4100</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7meev2ae34100/photo?v=mxj7mf73d454d9da</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7meev2ae34100/photo?v=mxj7mfas1ec56c47</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7meev2ae34100/photo?v=mxj7mfd4f4e23509</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7meev2ae34100/photo?v=mxj7mffk834f5f5a</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>363.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>IPC-B160HA-LU</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră bullet · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>THC-T150-P 2.8mm</g:id>
+      <g:title>Cameră analogică dome HiLook 5 MP, IR 20 m</g:title>
+      <g:description>Cameră analogică HiLook de 5 MP pentru interior, cu unghi larg (2,8 mm). Noaptea vede cu infraroșu până la 20 m și merge cu orice DVR (TVI, AHD, CVI, CVBS). Rezolutie 5MP clara Imagini 2560x1944 detaliate Lentila fixa 2.8mm, unghi larg Vedere nocturna IR 20m Compatibilitate 4 in 1 (TVI/AHD/CVI/CVBS) Usor de instalat in interior Senzor CMOS performant Digital WDR pentru imagini echilibrate BLC, HLC pentru corectie lumina Functioneaza la temperaturi extreme</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-thc-t150-p-2-8mm</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mffm8491387b/photo?v=mxj7mfqz2f308b9d</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mffm8491387b/photo?v=mxj7mfvf74284a51</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mffm8491387b/photo?v=mxj7mfxk84a05d77</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>105.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>THC-T150-P 2.8mm</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră dome / turret · interior</g:product_type>
+    </item>
+    <item>
+      <g:id>AUSDX256GUICL10A1-RA1</g:id>
+      <g:title>Card microSD ADATA 256 GB</g:title>
+      <g:description>Card microSD ADATA de 256 GB, clasa 10, pentru camerele Wi-Fi și camerele cu slot de card. MicroSDXC Capacitate 256 GB Clasa de viteza 10 Garantie 24 luni</g:description>
+      <g:link>https://supraveghere24h.ro/produs/adata-ausdx256guicl10a1-ra1</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mfxm6176d955/photo?v=mxj7mfzhad9711c5</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mfxm6176d955/photo?v=mxj7mg2w8ccdc6cc</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>299.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>ADATA</g:brand>
+      <g:mpn>AUSDX256GUICL10A1-RA1</g:mpn>
+      <g:google_product_category>380</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Card microSD</g:product_type>
+    </item>
+    <item>
+      <g:id>DS-2DE2C400IWG-K/4G/C09S20(2.8mm)</g:id>
+      <g:title>Cameră rotativă 4G Hikvision 2K cu panou solar 20 W</g:title>
+      <g:description>Cameră Hikvision de 2K complet independentă: se încarcă de la panoul solar de 20 W, transmite prin cartelă 4G și se rotește din telefon. Folosește senzor PIR și radar ca să detecteze oamenii, vede noaptea cu infraroșu până la 30 m, are microfon și difuzor și înregistrează pe card microSD. Rezistă la exterior (IP66). 100% independenta Suport cartela SIM 4G LTE Control rotire de pe telefon Rezolutie video 2K- 4MP Lentila fixa 2.8mm (94°) Iluminare nocturna cu IR 30m Detectie umana cu PIR + Radar Microfon si difuzor incorporate Aplicatie mobila Hik-Connect Acumulator de 90Wh Slot microSD (max 512GB) Indice de protectie praf si apa IP66 Include panou solar de 20W</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hikvision-ds-2de2c400iwg-k-4g-c09s20</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mg2xbd1b8bee/photo?v=mxj7mgb394f5c4f4</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mg2xbd1b8bee/photo?v=mxj7mgeq25e46356</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mg2xbd1b8bee/photo?v=mxj7mggy13d4071b</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mg2xbd1b8bee/photo?v=mxj7mgiwc17043a2</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mg2xbd1b8bee/photo?v=mxj7mgl05746303f</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1284.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hikvision</g:brand>
+      <g:mpn>DS-2DE2C400IWG-K/4G/C09S20</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră rotativă · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>TC-H333K 8DA-4</g:id>
+      <g:title>Cameră rotativă 4G Tiandy 3 MP cu panou solar</g:title>
+      <g:description>Cameră Tiandy de 3 MP cu panou solar și cartelă 4G, care se rotește și urmărește singură oamenii și mașinile. Noaptea vede cu infraroșu până la 30 m sau color până la 15 m. Are audio bidirecțional, alarmă cu lumină roșie și albastră și înregistrează pe card microSD. Rezistă la exterior (IP65). Rezolutie clara 3MP Conectivitate 4G integrata Pan/Tilt motorizat la distanta Alimentare solara si baterie Vedere IR nocturna 30m Iluminare alba 15m, imagini color Detectie AI umani si vehicule Urmarire automata Auto-Tracking Audio bidirectional Stocare locala card 256GB Alarma lumina rosie/albastra Design robust, protectie IP65 Compresie video S+265</g:description>
+      <g:link>https://supraveghere24h.ro/produs/tiandy-tc-h333k-8da-4</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mgl2c4f3d73a/photo?v=mxj7mgnz24db4631</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>375.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Tiandy</g:brand>
+      <g:mpn>TC-H333K 8DA-4</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Cameră rotativă · exterior</g:product_type>
+    </item>
+    <item>
+      <g:id>UPS-524V</g:id>
+      <g:title>Mini UPS Safer 15600 mAh, ieșiri 5–24 V</g:title>
+      <g:description>Mini UPS Safer care ține camerele, routerul sau videointerfonul pornite când se ia curentul. Are acumulator de 15600 mAh, 6 ieșiri între 5 și 24 V și protecții la supratensiune și scurtcircuit. Acumulator Li-Ion reincarcabil Capacitate 15600 mAh Iesiri DC intre 5V si 24V 6 iesiri de alimentare DC Protectie supratensiune Protectie scurtcircuit Compatibil sisteme CCTV</g:description>
+      <g:link>https://supraveghere24h.ro/produs/safer-ups-524v</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mgpv71f29352/photo?v=mxj7mgrxbdb68974</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mgpv71f29352/photo?v=mxj7mgw744ec187d</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mgpv71f29352/photo?v=mxj7mgyk52d1ecb3</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>203.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Safer</g:brand>
+      <g:mpn>UPS-524V</g:mpn>
+      <g:google_product_category>2145</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; UPS</g:product_type>
+    </item>
+    <item>
+      <g:id>VTM128</g:id>
+      <g:title>Doză îngropată Dahua pentru videointerfon modular, 3 module</g:title>
+      <g:description>Doză Dahua pentru montarea îngropată în zid a videointerfonului modular cu 3 module.</g:description>
+      <g:link>https://supraveghere24h.ro/produs/dahua-vtm128</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mgyld2325f82/photo?v=mxj7mh0l679640b4</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>263.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Dahua</g:brand>
+      <g:mpn>VTM128</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu videointerfon</g:product_type>
+    </item>
+    <item>
+      <g:id>DS-PD701DT18AM</g:id>
+      <g:title>Detector de mișcare cablat Hikvision dublă tehnologie, 18 m</g:title>
+      <g:description>Detector de mișcare cu fir Hikvision care folosește și infraroșu, și microunde, deci dă mai puține alarme false. Acoperă până la 18 m la 90°, ignoră animalele de până la 30 kg și are protecție la acoperire și sabotaj. Detector miscare cablat Hikvision Tehnologie duala PIR + microunde Raza detectie pana la 18 m Unghi detectie 90° 20 zone de detectie Imunitate animale pana la 30 kg Filtru lumina alba 6500 lux Anti-masking, anti-cloaking, anti-crawling LED status pentru PIR, MW, alarma Alimentare 9-16 VDC</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hikvision-ds-pd701dt18am</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mh1j2d86927d/photo?v=mxj7mhvh9fe7a9ec</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mh1j2d86927d/photo?v=mxj7mhye4ee7aac4</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>278.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hikvision</g:brand>
+      <g:mpn>DS-PD701DT18AM</g:mpn>
+      <g:google_product_category>2226</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu alarmă</g:product_type>
+    </item>
+    <item>
+      <g:id>EAP110</g:id>
+      <g:title>Punct de acces Wi-Fi de tavan TP-Link Omada, 300 Mbps</g:title>
+      <g:description>Punct de acces Wi-Fi TP-Link Omada pentru montaj pe tavan, ca să ai semnal bun în toată casa sau biroul. Oferă până la 300 Mbps și se alimentează prin cablul de rețea (PoE pasiv). Acces Point de tavan Suport pentru tehnologia pasiv PoE Rata transfer wireless pana la 300Mbps Design simplu si modern Garantie 24 luni</g:description>
+      <g:link>https://supraveghere24h.ro/produs/tp-link-eap110</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mhyf8740bb4f/photo?v=mxj7mi000fddb411</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mhyf8740bb4f/photo?v=mxj7mi2la8981d67</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mhyf8740bb4f/photo?v=mxj7mi381924001b</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mhyf8740bb4f/photo?v=mxj7mi5i4bd3040c</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mhyf8740bb4f/photo?v=mxj7mi7cb3b45769</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>212.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>TP-Link</g:brand>
+      <g:mpn>EAP110</g:mpn>
+      <g:google_product_category>342</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Router</g:product_type>
+    </item>
+    <item>
+      <g:id>TL-SG1005P</g:id>
+      <g:title>Switch PoE TP-Link 4 porturi Gigabit, 57 W</g:title>
+      <g:description>Switch TP-Link cu 4 porturi PoE Gigabit, care alimentează până la 4 camere IP prin cablul de rețea. Are 5 porturi în total, putere PoE de 57 W și alimentatorul inclus. Switch PoE 4 porturi Gigabit Total porturi: 5 Putere PoE 57W Auto-Negociere Alimentator inclus Ghid de instalare inclus Picioare de cauciuc incluse Garantie 24 luni</g:description>
+      <g:link>https://supraveghere24h.ro/produs/tp-link-tl-sg1005p</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mi7e354188a1/photo?v=mxj7mi8xe4f64863</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mi7e354188a1/photo?v=mxj7miahc34220bf</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mi7e354188a1/photo?v=mxj7micmbc4f55f1</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>285.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>TP-Link</g:brand>
+      <g:mpn>TL-SG1005P</g:mpn>
+      <g:google_product_category>342</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Switch PoE</g:product_type>
+    </item>
+    <item>
+      <g:id>ALARM-S201-E-WE-ORG</g:id>
+      <g:title>Sirenă alarmă wireless exterior Hikvision, 110 dB</g:title>
+      <g:description>Sirenă wireless Hikvision de exterior, de 110 dB, pentru centralele de alarmă Hikvision și HiLook. Comunică criptat pe o rază de până la 1,6 km, are protecție anti-sabotaj și bateria ține până la 3 ani. Rezistă la exterior (IP65). Comunicatie wireless 868 MHz Criptare AES-128, date sigure Protectie antisabotaj Sirena puternica 110 dB Configurabila din aplicatie Instalare simpla si rapida Anti-bruiaj, transmisie fiabila Protectie IP65, exterior Raza de actiune 1.6 km Autonomie baterie pana la 3 ani 3 tipuri de alarme: foc, panica, intruziune</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hikvision-alarm-s201-e-we-org</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7micp79d0a0ad/photo?v=mxj7mimn3f0b6337</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>317.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hikvision</g:brand>
+      <g:mpn>ALARM-S201-E-WE-ORG</g:mpn>
+      <g:google_product_category>2226</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu alarmă</g:product_type>
+    </item>
+    <item>
+      <g:id>ALARM-K201B-WE</g:id>
+      <g:title>Tastatură alarmă wireless HiLook</g:title>
+      <g:description>Tastatură wireless HiLook pentru armarea și dezarmarea alarmei cu cod. Are butoane de urgență (incendiu, panică, medical), funcționează pe 4 baterii AA până la 2 ani și comunică pe o rază de până la 1200 m. Tastatura wireless cu LED pentru alarme Taste fizice pentru operare rapida Armare si dezarmare prin cod Butoane urgenta FIRE / PANIC / MEDICAL Cod de constrangere (duress) Protectie anti-ghicire cod Transmisie securizata 868 MHz Raza comunicare pana la 1200 m Alimentare cu 4 baterii AA Autonomie pana la 2 ani</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-alarm-k201b-we</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mio98f555fac/photo?v=mxj7miz10b67b01a</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>122.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>ALARM-K201B-WE</g:mpn>
+      <g:google_product_category>2226</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu alarmă</g:product_type>
+    </item>
+    <item>
+      <g:id>ALARM-A201PS-16WE</g:id>
+      <g:title>Centrală alarmă wireless HiLook 16 zone, 4G, Wi-Fi și Ethernet</g:title>
+      <g:description>Centrală de alarmă wireless HiLook pentru până la 16 zone, care te anunță prin aplicație, SMS sau apel. Se conectează prin Wi-Fi, cablu de rețea sau 4G, suportă până la 4 tastaturi și 4 sirene wireless și are baterie de rezervă de până la 12 ore. 16 zone wireless Comunicatie WiFi, 4G si Ethernet Criptare radio AES-128 Raza radio pana la 2000 m Suport 4 tastaturi wireless Suport 4 sirene wireless Notificari APP, SMS, apel Baterie backup integrata Autonomie pana la 12 ore Protectii anti sabotaj</g:description>
+      <g:link>https://supraveghere24h.ro/produs/hilook-alarm-a201ps-16we</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mj0p662755c8/photo?v=mxj7mjbc0c7deb4c</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mj0p662755c8/photo?v=mxj7mjf8c2c87879</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>504.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>HiLook</g:brand>
+      <g:mpn>ALARM-A201PS-16WE</g:mpn>
+      <g:google_product_category>2226</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Accesoriu alarmă</g:product_type>
+    </item>
+    <item>
+      <g:id>SAF-NVR4-8MP</g:id>
+      <g:title>NVR Safer 4 canale 8 MP (4K)</g:title>
+      <g:description>Înregistrator Safer pentru până la 4 camere IP de până la 8 MP (4K). Are loc pentru un hard disk, compresie H.265 și aplicație pe telefon. Merge și cu camere de la alți producători (ONVIF). Rezolutie video pana la 8MP Suporta 4 camere IP Suporta 1x HDD Aplicatie Smartphone Comprimare H.265 Intrade de banda 64Mbps Suporta ONVIF</g:description>
+      <g:link>https://supraveghere24h.ro/produs/safer-saf-nvr4-8mp</g:link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mjfae7df03c5/photo?v=mxj7mjgy7e5e58f0</g:image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mjfae7df03c5/photo?v=mxj7mjk8c389cb86</g:additional_image_link>
+      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj7mjfae7df03c5/photo?v=mxj7mjmhcd2d72b6</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>218.00 RON</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Safer</g:brand>
+      <g:mpn>SAF-NVR4-8MP</g:mpn>
+      <g:google_product_category>2228</g:google_product_category>
+      <g:product_type>Supraveghere video &gt; Înregistrator (NVR)</g:product_type>
     </item>
   </channel>
 </rss>
