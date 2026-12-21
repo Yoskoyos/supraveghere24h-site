@@ -15,7 +15,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mvz9sqb4eca31236/photo?v=mxau91ck07fcb6ff</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mvz9sqb4eca31236/photo?v=mxau91eyf6bfba9b</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>204.00 RON</g:price>
+      <g:price>192.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>HiLook</g:brand>
       <g:mpn>IPC-B141H-C</g:mpn>
@@ -1630,7 +1630,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mwxugn2de130fdb8/photo?v=mxau9kt0224548bb</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mwxugn2de130fdb8/photo?v=mxau9kup75365eac</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>1959.00 RON</g:price>
+      <g:price>1902.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Seagate</g:brand>
       <g:mpn>ST6000VX009</g:mpn>
@@ -1870,7 +1870,8 @@
       <g:link>https://supraveghere24h.ro/produs/western-digital-wd64purz</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxasy69z658ab3cd/photo?v=mxatj1ls1b6a526a</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>2267.00 RON</g:price>
+      <g:price>2159.00 RON</g:price>
+      <g:sale_price>1799.00 RON</g:sale_price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
       <g:mpn>WD64PURZ</g:mpn>
@@ -2412,7 +2413,7 @@
       <g:description>Sursă de 12 V pentru camerele de supraveghere, cu funcție de UPS: încarcă un acumulator de rezervă de 12 V (se cumpără separat). Când se oprește curentul, camerele trec automat pe acumulator și continuă să înregistreze. Voltaj Iesire:12-14V DC Curent Iesire: 5A Protectie supratensiune Acumulator recomandat: 12V7AH</g:description>
       <g:link>https://supraveghere24h.ro/produs/ztp1205b</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxatluwubdaafeb5/photo?v=mxatluzc3b22a287</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>132.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:mpn>ZTP1205B</g:mpn>
@@ -3297,7 +3298,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxbo9xhe2e9dfa20/photo?v=mxbo9xsd433d0153</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxbo9xhe2e9dfa20/photo?v=mxbo9xtq5b6f03b9</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxbo9xhe2e9dfa20/photo?v=mxbo9xv38307e88a</g:additional_image_link>
-      <g:availability>backorder</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>545.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>HiLook</g:brand>
@@ -3485,7 +3486,7 @@
       <g:link>https://supraveghere24h.ro/produs/imou-microsd128-imou</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxboiizsc64abd7d/photo?v=mxboij1w571585ac</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>204.00 RON</g:price>
+      <g:price>202.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Imou</g:brand>
       <g:mpn>MICROSD128-IMOU</g:mpn>
@@ -4491,7 +4492,7 @@
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhlogl39933893b/photo?v=mxhlognfea0dfdb3</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhlogl39933893b/photo?v=mxhlogskeb1b1969</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>234.00 RON</g:price>
+      <g:price>222.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>TP-Link</g:brand>
       <g:mpn>TL-SG1005LP</g:mpn>
@@ -5996,7 +5997,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhpr9prc6b2aed5/photo?v=mxhpr9wa326c0e22</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhpr9prc6b2aed5/photo?v=mxhpr9y3ca8ee154</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>1182.00 RON</g:price>
+      <g:price>1260.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Njoy</g:brand>
       <g:mpn>UPLI-LI200CO-AZ01B</g:mpn>
@@ -6043,7 +6044,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhprab69c21c1d0/photo?v=mxhpramx0bf4916b</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxhprab69c21c1d0/photo?v=mxhpraqv14a0ed92</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>508.00 RON</g:price>
+      <g:price>498.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>TP-Link</g:brand>
       <g:mpn>TL-MR6400</g:mpn>
@@ -7620,6 +7621,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj8ja9bab1c1ea3/photo?v=mxj8jafs8f9eae43</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>525.00 RON</g:price>
+      <g:sale_price>347.00 RON</g:sale_price>
       <g:condition>new</g:condition>
       <g:brand>TP-Link</g:brand>
       <g:mpn>Tapo C560WS</g:mpn>
@@ -7737,7 +7739,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj8jce1845d8bce/photo?v=mxj8jcks3ae44fbe</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj8jce1845d8bce/photo?v=mxj8jcn7d99aa935</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj8jce1845d8bce/photo?v=mxj8jcpdd731f3eb</g:additional_image_link>
-      <g:availability>backorder</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>429.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>TP-Link</g:brand>
@@ -8003,7 +8005,7 @@
       <g:description>Cablu coaxial RG6 cu fir de cupru și două fire de alimentare în aceeași manta, în rolă de 100 m, pentru camerele analogice. Duce și imaginea, și curentul printr-un singur cablu. Potrivit pentru supraveghere video Impedanta de 75 Ohmi Transmisie Video si Alimentare Cablu coaxial cu grosime RG6 Cablu alimentare de 0.75 mm2 Coaxial cu fir de CUPRU Alimentare cu fir CCA</g:description>
       <g:link>https://supraveghere24h.ro/produs/safer-tw100scca</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj8jik89d83041c/photo?v=mxj8jimo9d99c8c6</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>101.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Safer</g:brand>
@@ -8302,7 +8304,7 @@
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj8piq77afbdc7b/photo?v=mxj8pism3cb1d542</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj8piq77afbdc7b/photo?v=mxj8pius1e058e8c</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>48.00 RON</g:price>
+      <g:price>50.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>DSC</g:brand>
       <g:mpn>LC-200S</g:mpn>
@@ -9583,7 +9585,7 @@
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9ljag4518ef72/photo?v=mxj9lktbbfa53396</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9ljag4518ef72/photo?v=mxj9lkweb5c8c638</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>336.00 RON</g:price>
+      <g:price>324.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>HiLook</g:brand>
       <g:mpn>IPC-D140HA-D/W(2.8mm)(W)</g:mpn>
@@ -10933,7 +10935,7 @@
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9z9k41830d2ac/photo?v=mxj9za8fc717ba51</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9z9k41830d2ac/photo?v=mxj9zaat03bc6d55</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9z9k41830d2ac/photo?v=mxj9zacva15f4281</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>161.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Hikvision</g:brand>
@@ -11267,7 +11269,7 @@
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9zgeb62ed74ec/photo?v=mxj9zggk3f20222d</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9zgeb62ed74ec/photo?v=mxj9zgkd3a17470d</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9zgeb62ed74ec/photo?v=mxj9zgm5b6ed7cd0</g:additional_image_link>
-      <g:availability>backorder</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>318.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Ajax</g:brand>
@@ -11301,7 +11303,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9zgu0c7c69d30/photo?v=mxj9zh0s5b18c5a2</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9zgu0c7c69d30/photo?v=mxj9zh2v09952ec1</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxj9zgu0c7c69d30/photo?v=mxj9zh51c612c259</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>30.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Safer</g:brand>
@@ -11782,7 +11784,7 @@
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxja919o4b3eb0be/photo?v=mxja91ct22535e13</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxja919o4b3eb0be/photo?v=mxja91h3353dd348</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxja919o4b3eb0be/photo?v=mxja91j0086ec1e9</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>125.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:mpn>UT682D</g:mpn>
@@ -11963,6 +11965,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxja95ii08d9acd4/photo?v=mxja95qi8776cb47</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>782.00 RON</g:price>
+      <g:sale_price>611.00 RON</g:sale_price>
       <g:condition>new</g:condition>
       <g:brand>Dahua</g:brand>
       <g:mpn>XVR5104HS-4KL-I3/T</g:mpn>
@@ -12228,7 +12231,7 @@
       <g:link>https://supraveghere24h.ro/produs/tp-link-tl-sg1016</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxjajotc84c9a416/photo?v=mxjajoup8ed53041</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxjajotc84c9a416/photo?v=mxjajoyo64d5fc03</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>482.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>TP-Link</g:brand>
@@ -15337,7 +15340,7 @@
       <g:description>Acumulator Ultracell de 12 V și 7 Ah pentru centrale de alarmă, surse tampon și UPS-uri. Tensiune: 12V Capacitate: 7Ah Curent max. de incarcare: 2.1A Carcasa: ABS 94VO</g:description>
       <g:link>https://supraveghere24h.ro/produs/ul7-12-f1</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxjb75hb18a585b5/photo?v=mxjb75ji8e007538</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>82.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:mpn>UL7-12 F1</g:mpn>
@@ -15729,7 +15732,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnkd4rq098282c2/photo?v=mxnkd51de6cbd845</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnkd4rq098282c2/photo?v=mxnkd5446a2b2696</g:additional_image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnkd4rq098282c2/photo?v=mxnkd56f3a720245</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>640.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Paradox</g:brand>
@@ -16537,7 +16540,7 @@
       <g:description>Telecomandă Paradox cu 5 butoane care îți arată starea alarmei (comunicare bidirecțională). Pentru centralele Paradox Magellan wireless (de exemplu MG5050). Rezistenta la apa Frecventa 433 /868 MHz Numar butoane 5 Numar comenzi 6 Garantie 24 luni</g:description>
       <g:link>https://supraveghere24h.ro/produs/paradox-rem2</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnlrwuf46a400f5/photo?v=mxnlrwwia11bc934</g:image_link>
-      <g:availability>backorder</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>186.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:brand>Paradox</g:brand>
@@ -16806,7 +16809,7 @@
       <g:link>https://supraveghere24h.ro/produs/ftp5s305-ted</g:link>
       <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnlxe7xd7cbd3b8/photo?v=mxnlxea59be305a2</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnlxe7xd7cbd3b8/photo?v=mxnlxee68b02a88c</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>backorder</g:availability>
       <g:price>959.00 RON</g:price>
       <g:condition>new</g:condition>
       <g:mpn>FTP5S305-TED</g:mpn>
@@ -17263,6 +17266,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnm46uq82b792cc/photo?v=mxnm476bbd350723</g:additional_image_link>
       <g:availability>backorder</g:availability>
       <g:price>1403.00 RON</g:price>
+      <g:sale_price>1163.00 RON</g:sale_price>
       <g:condition>new</g:condition>
       <g:brand>Dahua</g:brand>
       <g:mpn>KIT-4C5M30-XVR-ACC-DAH</g:mpn>
@@ -17479,6 +17483,7 @@
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnm4d1o5e626ed7/photo?v=mxnm4d9vee532b93</g:additional_image_link>
       <g:availability>backorder</g:availability>
       <g:price>1804.00 RON</g:price>
+      <g:sale_price>1634.00 RON</g:sale_price>
       <g:condition>new</g:condition>
       <g:brand>Dahua</g:brand>
       <g:mpn>KIT-DAHUA4-5MPLED40</g:mpn>
@@ -17524,11 +17529,9 @@
     <item>
       <g:id>KITX5S(4W)+4xH3c5MP</g:id>
       <g:title>Kit supraveghere Wi-Fi EZVIZ: NVR X5S + 4 camere H3c</g:title>
-      <g:description>Kit EZVIZ cu NVR Wi-Fi de 4 canale și 4 camere Wi-Fi de exterior cu iluminare duală până la 30 m, care se configurează din aplicație. 1 NVR 4 canale Gratuit Sistem de supraveghere IP 4 camere de 6MP Iluminare IR: 30m Lentila 4mm Iluminare duala Slot card micro SD Rezolutie video maxima: 3K Latime de banda: 50Mbps Protocol comunicare: ONVIF Frecventa Wi-Fi: 2.4GHz Aplicatia mobila: Ezviz Compresie video H.265</g:description>
+      <g:description>Kit EZVIZ cu NVR Wi-Fi de 4 canale și 4 camere Wi-Fi de exterior cu iluminare duală până la 30 m, care se configurează din aplicație. NVR Wi-Fi EZVIZ X5S, 4 canale (CS-X5S(4W)) 4 camere Wi-Fi de exterior EZVIZ H3C, 5 MP (3K) Lentilă 2,8 mm Iluminare duală Alarmă acustică și optică Slot card microSD Protecție IP67 Rezoluție maximă înregistrare: 3K Lățime de bandă NVR: 50 Mbps 1 port SATA pentru hard disk Wi-Fi 2,4 GHz, 2 antene Compresie video H.265 Aplicația mobilă EZVIZ</g:description>
       <g:link>https://supraveghere24h.ro/produs/ezviz-kitx5s-4w-4xh3c5mp</g:link>
-      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnm4ea2fd2fb55f/photo?v=mxnm4ecn85b3968a</g:image_link>
-      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnm4ea2fd2fb55f/photo?v=mxnm4ehl0428d98b</g:additional_image_link>
-      <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnm4ea2fd2fb55f/photo?v=mxnm4ej74d7f840c</g:additional_image_link>
+      <g:image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnm4ea2fd2fb55f/photo?v=mxnm4ej74d7f840c</g:image_link>
       <g:additional_image_link>https://proxy.supraveghere24h.ro/public/catalog/mxnm4ea2fd2fb55f/photo?v=mxnm4el3fc6c38f7</g:additional_image_link>
       <g:availability>backorder</g:availability>
       <g:price>1328.00 RON</g:price>
